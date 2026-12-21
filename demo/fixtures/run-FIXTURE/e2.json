@@ -1,0 +1,30 @@
+{
+  "fixture": true,
+  "note": "FIXTURE: shape only. Every value is [X]. Nothing here was measured.",
+  "experiment": "E2",
+  "title": "Two faults at once",
+  "date": "FIXTURE",
+  "commit": "FIXTURE",
+  "hardware": "[X]",
+  "kernel": "[X]",
+  "cpu_pinning": "[X]",
+  "n": "[X]",
+  "command": "FIXTURE (target named by WS-F)",
+  "trace_file": "FIXTURE",
+  "metrics": {
+    "loss_neighbour": {
+      "verdict": "[X]",
+      "runner_up": "[X]",
+      "confidence": "[X]",
+      "runs": "[X]",
+      "both_named": "[X]"
+    },
+    "dns_throttle": {
+      "verdict": "[X]",
+      "runner_up": "[X]",
+      "confidence": "[X]",
+      "runs": "[X]",
+      "both_named": "[X]"
+    }
+  }
+}

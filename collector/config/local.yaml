@@ -1,0 +1,36 @@
+# Local smoke config: no cluster needed. Spans in on 127.0.0.1:4318 (OTLP
+# HTTP), out to the debug exporter. The agent address is a closed port, so
+# every slow span gets lantern.verdict=unknown and lantern.agent_outcome=error.
+# Used by collector/smoke.sh (make go-collector-smoke).
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: 127.0.0.1:4318
+
+processors:
+  tail_sampling:
+    decision_wait: 1s
+    policies:
+      - name: keep-all
+        type: always_sample
+  lantern:
+    agent_endpoint: "http://{node}:9464"
+    agent_endpoints:
+      smoke-node: "http://127.0.0.1:1"
+    timeout: 200ms
+    slow_threshold: 100ms
+
+exporters:
+  debug:
+    verbosity: detailed
+
+service:
+  telemetry:
+    metrics:
+      level: none
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [tail_sampling, lantern]
+      exporters: [debug]

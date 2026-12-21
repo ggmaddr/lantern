@@ -1,0 +1,43 @@
+{
+  "fixture": true,
+  "note": "FIXTURE: shape only. Every value is [X]. Nothing here was measured.",
+  "experiment": "E7",
+  "title": "Pressure, four arms",
+  "date": "FIXTURE",
+  "commit": "FIXTURE",
+  "hardware": "[X]",
+  "kernel": "[X]",
+  "cpu_pinning": "[X]",
+  "n": "[X]",
+  "command": "FIXTURE (target named by WS-F)",
+  "trace_file": "FIXTURE",
+  "metrics": {
+    "slo_ms": "[X]",
+    "arms": {
+      "cpu_hpa": {
+        "p99_ms": "[X]",
+        "slo_violation_min": "[X]",
+        "replica_min": "[X]",
+        "flaps": "[X]"
+      },
+      "psi_hpa": {
+        "p99_ms": "[X]",
+        "slo_violation_min": "[X]",
+        "replica_min": "[X]",
+        "flaps": "[X]"
+      },
+      "psi_placement": {
+        "p99_ms": "[X]",
+        "slo_violation_min": "[X]",
+        "replica_min": "[X]",
+        "flaps": "[X]"
+      },
+      "both": {
+        "p99_ms": "[X]",
+        "slo_violation_min": "[X]",
+        "replica_min": "[X]",
+        "flaps": "[X]"
+      }
+    }
+  }
+}

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en" data-manifest="results.json">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A-04 Floor plan: Pressure · Lantern drawing set</title>
+<meta name="description" content="Step through a noisy-neighbour run: CPU-% autoscaling beside PSI autoscaling.">
+<link rel="stylesheet" href="css/sheet.css">
+<script>document.documentElement.classList.add("js")</script>
+<script type="module" src="js/sheet.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the drawing</a>
+<div class="sheet"><div class="sheet-inner">
+<header class="sheet-head">
+  <a class="mark" href="index.html">Lantern <span>+</span> Pressure</a>
+  <nav class="set-nav" aria-label="Drawing set">
+    <ol>
+      <li><a href="index.html"><b>A-00</b>Index</a></li>
+      <li><a href="a-01.html"><b>A-01</b>General arrangement</a></li>
+      <li><a href="a-02.html"><b>A-02</b>Section A–A</a></li>
+      <li><a href="a-03.html"><b>A-03</b>Test sheet</a></li>
+      <li><a href="a-04.html" aria-current="page"><b>A-04</b>Floor plan: Pressure</a></li>
+      <li><a href="a-05.html"><b>A-05</b>Schedule of results</a></li>
+    </ol>
+  </nav>
+</header>
+<div class="sheet-grid">
+<main id="main">
+  <div class="lede">
+    <h1>Floor plan: Pressure under a noisy neighbour</h1>
+    <p>Step through one run at t = 0, 30 and 60 s. The left arm scales on CPU percent, the right on pressure stall information. The strip under each shows p99 against the SLO.</p> <!-- num-ok: step times of the scenario script, not results -->
+  </div>
+  <div class="steps" role="group" aria-label="Step through the run">
+    <button type="button" data-to="0" aria-pressed="false">t = 0 s</button> <!-- num-ok: step times of the scenario script, not results -->
+    <button type="button" data-to="30" aria-pressed="true">t = 30 s</button> <!-- num-ok: step times of the scenario script, not results -->
+    <button type="button" data-to="60" aria-pressed="false">t = 60 s</button> <!-- num-ok: step times of the scenario script, not results -->
+  </div>
+  <p class="visually-hidden" aria-live="polite" data-step-live></p>
+  <figure class="view">
+    <div class="drawing">
+<svg viewBox="0 0 1000 460" role="group" aria-labelledby="a04-t a04-d" data-floorplan data-step="30">
+  <title id="a04-t">Floor plan: a noisy-neighbour run, CPU-% HPA beside PSI HPA</title>
+  <desc id="a04-d">Two copies of the same two-node cluster. A neighbour pod arrives on node A at t = 30 s. Hatching inside a node shows its CPU pressure. A p99 latency strip under each arm marks the SLO and the current step.</desc> <!-- num-ok: step times of the scenario script, not results -->
+  <defs>
+    <pattern id="hatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" class="ln-f"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0 1.5 10 5 0 8.5Z" class="ink-fill"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 1.5 10 5 0 8.5Z" style="fill:var(--line)"/>
+    </marker>
+  </defs>
+  <defs>
+    <pattern id="psi-fx" patternUnits="userSpaceOnUse" width="8" height="8" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" style="stroke:var(--red);stroke-width:0.75;opacity:.45"/>
+    </pattern>
+  </defs>
+  <g>
+    <text class="lt" x="20" y="24">Arm 1 · CPU-% HPA</text>
+    <rect class="ln-h" x="20" y="40" width="220" height="220"/><rect class="ln" x="26" y="46" width="208" height="208"/><text class="lt" x="40" y="70">Node-A</text>
+    <rect class="ln-h" x="260" y="40" width="220" height="220"/><rect class="ln" x="266" y="46" width="208" height="208"/><text class="lt" x="280" y="70">Node-B</text>
+    <rect x="27" y="47" width="206" height="206" fill="url(#psi-fx)" data-show="30 60"/>
+    <text class="lt-s red-t" x="220" y="70" text-anchor="end" data-show="30 60">Fixture hatch</text>
+    <rect class="ln paper-fill" x="40" y="110" width="84" height="56"/>
+    <text class="lt-s" x="50" y="134">api</text><text class="note" x="50" y="154">victim</text>
+    <g data-show="30 60">
+      <rect class="ln paper-fill" x="136" y="110" width="84" height="56"/>
+      <text class="lt-s" x="146" y="134">neighbour</text><text class="note" x="146" y="154">fault 6</text>
+    </g>
+    <g data-show="60">
+      <rect class="ln-hid paper-fill" x="280" y="110" width="120" height="56"/>
+      <text class="lt-s" x="290" y="134">api replicas</text>
+      <text class="note" x="290" y="154">added:</text>
+      <a href="fixtures/run-FIXTURE/a04-replay.json#arms.cpu_hpa.steps.60.replicas"><text class="val" x="336" y="154" text-anchor="start" data-src="a04#arms.cpu_hpa.steps.60.replicas">[X]</text></a>
+    </g>
+    <g class="marker-0"><text class="note" x="40" y="236">CPU PSI some avg10</text><a href="fixtures/run-FIXTURE/a04-replay.json#arms.cpu_hpa.steps.0.nodes.node-a.psi_cpu_some_avg10"><text class="val" x="220" y="236" text-anchor="end" data-src="a04#arms.cpu_hpa.steps.0.nodes.node-a.psi_cpu_some_avg10">[X]</text></a></g><g class="marker-30"><text class="note" x="40" y="236">CPU PSI some avg10</text><a href="fixtures/run-FIXTURE/a04-replay.json#arms.cpu_hpa.steps.30.nodes.node-a.psi_cpu_some_avg10"><text class="val" x="220" y="236" text-anchor="end" data-src="a04#arms.cpu_hpa.steps.30.nodes.node-a.psi_cpu_some_avg10">[X]</text></a></g><g class="marker-60"><text class="note" x="40" y="236">CPU PSI some avg10</text><a href="fixtures/run-FIXTURE/a04-replay.json#arms.cpu_hpa.steps.60.nodes.node-a.psi_cpu_some_avg10"><text class="val" x="220" y="236" text-anchor="end" data-src="a04#arms.cpu_hpa.steps.60.nodes.node-a.psi_cpu_some_avg10">[X]</text></a></g>
+    <g class="marker-0"><text class="note" x="280" y="236">CPU PSI some avg10</text><a href="fixtures/run-FIXTURE/a04-replay.json#arms.cpu_hpa.steps.0.nodes.node-b.psi_cpu_some_avg10"><text class="val" x="460" y="236" text-anchor="end" data-src="a04#arms.cpu_hpa.steps.0.nodes.node-b.psi_cpu_some_avg10">[X]</text></a></g><g class="marker-30"><text class="note" x="280" y="236">CPU PSI some avg10</text><a href="fixtures/run-FIXTURE/a04-replay.json#arms.cpu_hpa.steps.30.nodes.node-b.psi_cpu_some_avg10"><text class="val" x="460" y="236" text-anchor="end" data-src="a04#arms.cpu_hpa.steps.30.nodes.node-b.psi_cpu_some_avg10">[X]</text></a></g><g class="marker-60"><text class="note" x="280" y="236">CPU PSI some avg10</text><a href="fixtures/run-FIXTURE/a04-replay.json#arms.cpu_hpa.steps.60.nodes.node-b.psi_cpu_some_avg10"><text class="val" x="460" y="236" text-anchor="end" data-src="a04#arms.cpu_hpa.steps.60.nodes.node-b.psi_cpu_some_avg10">[X]</text></a></g>
+    <text class="lt-s" x="20" y="300">p99 latency · t = 0 to 60 s</text> <!-- num-ok: step times of the scenario script, not results -->
+    <line class="ln" x1="20" y1="420" x2="480" y2="420"/>
+    <line class="ln" x1="20" y1="420" x2="20" y2="426"/><text class="mono" x="20" y="442" text-anchor="start" style="fill:var(--text-2)">0 s</text><line class="ln" x1="250" y1="420" x2="250" y2="426"/><text class="mono" x="250" y="442" text-anchor="middle" style="fill:var(--text-2)">30 s</text><line class="ln" x1="480" y1="420" x2="480" y2="426"/><text class="mono" x="480" y="442" text-anchor="end" style="fill:var(--text-2)">60 s</text> <!-- num-ok: step times of the scenario script, not results -->
+    <line class="ln-hid" x1="20" y1="372" x2="480" y2="372"/>
+    <text class="note" x="24" y="366">SLO</text>
+    <text class="note" x="135" y="400" text-anchor="middle" style="fill:var(--text-2)">p99 trace not measured</text>
+    <g class="marker-0"><line class="ink" x1="20" y1="318" x2="20" y2="420"/><text class="note" x="26" y="332" text-anchor="start" style="fill:var(--ink)">p99 at t = 0 s:</text><a href="fixtures/run-FIXTURE/a04-replay.json#arms.cpu_hpa.steps.0.p99_ms"><text class="val" x="26" y="350" text-anchor="start" data-src="a04#arms.cpu_hpa.steps.0.p99_ms">[X]</text></a></g><g class="marker-30"><line class="ink" x1="250" y1="318" x2="250" y2="420"/><text class="note" x="256" y="332" text-anchor="start" style="fill:var(--ink)">p99 at t = 30 s:</text><a href="fixtures/run-FIXTURE/a04-replay.json#arms.cpu_hpa.steps.30.p99_ms"><text class="val" x="256" y="350" text-anchor="start" data-src="a04#arms.cpu_hpa.steps.30.p99_ms">[X]</text></a></g><g class="marker-60"><line class="ink" x1="480" y1="318" x2="480" y2="420"/><text class="note" x="474" y="332" text-anchor="end" style="fill:var(--ink)">p99 at t = 60 s:</text><a href="fixtures/run-FIXTURE/a04-replay.json#arms.cpu_hpa.steps.60.p99_ms"><text class="val" x="474" y="350" text-anchor="end" data-src="a04#arms.cpu_hpa.steps.60.p99_ms">[X]</text></a></g> <!-- num-ok: step times of the scenario script, not results -->
+  </g>
+  <g>
+    <text class="lt" x="520" y="24">Arm 2 · PSI HPA (Lantern)</text>
+    <rect class="ln-h" x="520" y="40" width="220" height="220"/><rect class="ln" x="526" y="46" width="208" height="208"/><text class="lt" x="540" y="70">Node-A</text>
+    <rect class="ln-h" x="760" y="40" width="220" height="220"/><rect class="ln" x="766" y="46" width="208" height="208"/><text class="lt" x="780" y="70">Node-B</text>
+    <rect x="527" y="47" width="206" height="206" fill="url(#psi-fx)" data-show="30 60"/>
+    <text class="lt-s red-t" x="720" y="70" text-anchor="end" data-show="30 60">Fixture hatch</text>
+    <rect class="ln paper-fill" x="540" y="110" width="84" height="56"/>
+    <text class="lt-s" x="550" y="134">api</text><text class="note" x="550" y="154">victim</text>
+    <g data-show="30 60">
+      <rect class="ln paper-fill" x="636" y="110" width="84" height="56"/>
+      <text class="lt-s" x="646" y="134">neighbour</text><text class="note" x="646" y="154">fault 6</text>
+    </g>
+    <g data-show="60">
+      <rect class="ln-hid paper-fill" x="780" y="110" width="120" height="56"/>
+      <text class="lt-s" x="790" y="134">api replicas</text>
+      <text class="note" x="790" y="154">added:</text>
+      <a href="fixtures/run-FIXTURE/a04-replay.json#arms.psi_hpa.steps.60.replicas"><text class="val" x="836" y="154" text-anchor="start" data-src="a04#arms.psi_hpa.steps.60.replicas">[X]</text></a>
+    </g>
+    <g class="marker-0"><text class="note" x="540" y="236">CPU PSI some avg10</text><a href="fixtures/run-FIXTURE/a04-replay.json#arms.psi_hpa.steps.0.nodes.node-a.psi_cpu_some_avg10"><text class="val" x="720" y="236" text-anchor="end" data-src="a04#arms.psi_hpa.steps.0.nodes.node-a.psi_cpu_some_avg10">[X]</text></a></g><g class="marker-30"><text class="note" x="540" y="236">CPU PSI some avg10</text><a href="fixtures/run-FIXTURE/a04-replay.json#arms.psi_hpa.steps.30.nodes.node-a.psi_cpu_some_avg10"><text class="val" x="720" y="236" text-anchor="end" data-src="a04#arms.psi_hpa.steps.30.nodes.node-a.psi_cpu_some_avg10">[X]</text></a></g><g class="marker-60"><text class="note" x="540" y="236">CPU PSI some avg10</text><a href="fixtures/run-FIXTURE/a04-replay.json#arms.psi_hpa.steps.60.nodes.node-a.psi_cpu_some_avg10"><text class="val" x="720" y="236" text-anchor="end" data-src="a04#arms.psi_hpa.steps.60.nodes.node-a.psi_cpu_some_avg10">[X]</text></a></g>
+    <g class="marker-0"><text class="note" x="780" y="236">CPU PSI some avg10</text><a href="fixtures/run-FIXTURE/a04-replay.json#arms.psi_hpa.steps.0.nodes.node-b.psi_cpu_some_avg10"><text class="val" x="960" y="236" text-anchor="end" data-src="a04#arms.psi_hpa.steps.0.nodes.node-b.psi_cpu_some_avg10">[X]</text></a></g><g class="marker-30"><text class="note" x="780" y="236">CPU PSI some avg10</text><a href="fixtures/run-FIXTURE/a04-replay.json#arms.psi_hpa.steps.30.nodes.node-b.psi_cpu_some_avg10"><text class="val" x="960" y="236" text-anchor="end" data-src="a04#arms.psi_hpa.steps.30.nodes.node-b.psi_cpu_some_avg10">[X]</text></a></g><g class="marker-60"><text class="note" x="780" y="236">CPU PSI some avg10</text><a href="fixtures/run-FIXTURE/a04-replay.json#arms.psi_hpa.steps.60.nodes.node-b.psi_cpu_some_avg10"><text class="val" x="960" y="236" text-anchor="end" data-src="a04#arms.psi_hpa.steps.60.nodes.node-b.psi_cpu_some_avg10">[X]</text></a></g>
+    <text class="lt-s" x="520" y="300">p99 latency · t = 0 to 60 s</text> <!-- num-ok: step times of the scenario script, not results -->
+    <line class="ln" x1="520" y1="420" x2="980" y2="420"/>
+    <line class="ln" x1="520" y1="420" x2="520" y2="426"/><text class="mono" x="520" y="442" text-anchor="start" style="fill:var(--text-2)">0 s</text><line class="ln" x1="750" y1="420" x2="750" y2="426"/><text class="mono" x="750" y="442" text-anchor="middle" style="fill:var(--text-2)">30 s</text><line class="ln" x1="980" y1="420" x2="980" y2="426"/><text class="mono" x="980" y="442" text-anchor="end" style="fill:var(--text-2)">60 s</text> <!-- num-ok: step times of the scenario script, not results -->
+    <line class="ln-hid" x1="520" y1="372" x2="980" y2="372"/>
+    <text class="note" x="524" y="366">SLO</text>
+    <text class="note" x="635" y="400" text-anchor="middle" style="fill:var(--text-2)">p99 trace not measured</text>
+    <g class="marker-0"><line class="ink" x1="520" y1="318" x2="520" y2="420"/><text class="note" x="526" y="332" text-anchor="start" style="fill:var(--ink)">p99 at t = 0 s:</text><a href="fixtures/run-FIXTURE/a04-replay.json#arms.psi_hpa.steps.0.p99_ms"><text class="val" x="526" y="350" text-anchor="start" data-src="a04#arms.psi_hpa.steps.0.p99_ms">[X]</text></a></g><g class="marker-30"><line class="ink" x1="750" y1="318" x2="750" y2="420"/><text class="note" x="756" y="332" text-anchor="start" style="fill:var(--ink)">p99 at t = 30 s:</text><a href="fixtures/run-FIXTURE/a04-replay.json#arms.psi_hpa.steps.30.p99_ms"><text class="val" x="756" y="350" text-anchor="start" data-src="a04#arms.psi_hpa.steps.30.p99_ms">[X]</text></a></g><g class="marker-60"><line class="ink" x1="980" y1="318" x2="980" y2="420"/><text class="note" x="974" y="332" text-anchor="end" style="fill:var(--ink)">p99 at t = 60 s:</text><a href="fixtures/run-FIXTURE/a04-replay.json#arms.psi_hpa.steps.60.p99_ms"><text class="val" x="974" y="350" text-anchor="end" data-src="a04#arms.psi_hpa.steps.60.p99_ms">[X]</text></a></g> <!-- num-ok: step times of the scenario script, not results -->
+  </g>
+</svg>
+    </div>
+    <figcaption class="view-title">
+      <span class="bubble" aria-hidden="true"><span>1</span><span>A-04</span></span>
+      <h2>Floor plan: one noisy-neighbour run, two scaling arms side by side</h2>
+      <span class="scale" data-view-scale>NTS · showing t = 30 s without JavaScript</span> <!-- num-ok: step times of the scenario script, not results -->
+    </figcaption>
+  </figure>
+</main>
+<aside class="notes" aria-label="Notes and title block">
+<section>
+  <h2>Step notes</h2>
+  <div data-step-note="0" hidden><p><b>t = 0 s.</b> Open-loop load, SLO <a class="v" href="fixtures/run-FIXTURE/e7.json#metrics.slo_ms" data-src="e7#metrics.slo_ms" data-unit=" ms">[X]</a>. No neighbour yet. Both arms start with the same replicas.</p></div> <!-- num-ok: step times of the scenario script, not results -->
+  <div data-step-note="30"><p><b>t = 30 s.</b> The scenario script starts a CPU-hungry neighbour on node-A (fault 6). Node-A’s pressure rises in both arms.</p></div> <!-- num-ok: step times of the scenario script, not results -->
+  <div data-step-note="60" hidden><p><b>t = 60 s.</b> Each arm has acted. CPU-% HPA sees average CPU; PSI HPA sees the victim waiting. Replicas added and p99 for each arm come from the run file.</p></div> <!-- num-ok: step times of the scenario script, not results -->
+</section>
+<section>
+  <h2>Legend</h2>
+  <ul>
+    <li>Hatching inside a node: CPU pressure (PSI some avg10). Denser hatching means more waiting.</li>
+    <li>Dashed pod: added by the autoscaler during the run.</li>
+    <li>While on fixtures the hatching is drawn in red and labelled “Fixture hatch”: it marks where pressure is expected, not a measured level.</li>
+  </ul>
+</section>
+<section>
+  <h2>Reading the numbers</h2>
+  <ul>
+    <li>Two of the four E7 arms are drawn here. All four (CPU-% HPA, PSI HPA, PSI placement, both) are on <a href="a-05.html">A-05</a>.</li>
+    <li>High CPU pressure from a pod’s own CPU limit means “raise the limit”, not “add replicas”. E8 tests that the PSI arm doesn’t scale out then.</li>
+    <li>PSI misses cache and memory-bandwidth thrash; see <a href="a-03.html">A-03</a>, test 4.</li>
+  </ul>
+</section>
+<div class="stamp" data-stamp data-state="fixture">Preliminary: fixture data <span>Every value is [X]. Nothing on this sheet is measured yet.</span></div>
+<footer class="titleblock" data-tb-src="a04" aria-label="Title block">
+  <div><span class="k">Sheet</span><span class="d sheetno">A-04</span></div>
+  <div><span class="k">Project</span><span class="d ttl">Lantern + Pressure</span><span class="k" style="margin-top:4px">Set of A-00 to A-05</span></div>
+  <div class="wide"><span class="k">Title</span><span class="d ttl">Floor plan: Pressure</span></div>
+  <div><span class="k">Revision (commit)</span><span class="d" data-tb="commit">[X]</span></div>
+  <div><span class="k">n (runs)</span><span class="d" data-tb="n">[X]</span></div>
+  <div class="wide"><span class="k">Data (file · hash)</span><a class="d" data-tb-link href="fixtures/run-FIXTURE/a04-replay.json"><span data-tb="data">a04-replay.json · sha256 [X]</span></a></div>
+  <div class="wide"><span class="k">Hardware · kernel</span><span class="d"><span data-tb="hardware">[X]</span> · <span data-tb="kernel">[X]</span></span></div>
+  <div><span class="k">Scale</span><span class="d" data-tb="scale">NTS</span></div>
+  <div><span class="k">Command</span><span class="d" data-tb="command">[X]</span></div>
+</footer>
+</aside>
+</div>
+</div></div>
+</body>
+</html>

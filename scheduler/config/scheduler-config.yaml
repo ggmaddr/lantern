@@ -1,0 +1,27 @@
+# Second scheduler profile: pods with schedulerName: lantern-scheduler use it;
+# every other pod stays on the default scheduler. The default plugins stay
+# on; LanternPressure is added to the score phase. Its weight is left at the
+# default until M7 measures it. Args below are the plugin defaults written
+# out (placeholders, not measured).
+apiVersion: kubescheduler.config.k8s.io/v1
+kind: KubeSchedulerConfiguration
+leaderElection:
+  leaderElect: true
+  resourceNamespace: kube-system
+  resourceName: lantern-scheduler
+profiles:
+  - schedulerName: lantern-scheduler
+    plugins:
+      score:
+        enabled:
+          - name: LanternPressure
+    pluginConfig:
+      - name: LanternPressure
+        args:
+          agentNamespace: lantern
+          agentSelector: app.kubernetes.io/name=lantern,app.kubernetes.io/component=agent
+          metricsPort: 9464
+          metricsPath: /metrics
+          scrapeInterval: 5s
+          scrapeTimeout: 1s
+          latencyCriticalLabel: lantern.io/latency-critical

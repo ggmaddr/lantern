@@ -1,0 +1,109 @@
+# Lantern dev box: Ubuntu 24.04 LTS on Apple's Virtualization framework.
+# Start it with `make devbox-up` (adds the writable mount of this repo folder).
+# kind runs inside this VM, so kind nodes share this VM's kernel (eBPF + per-pod PSI work).
+
+vmType: vz
+arch: aarch64
+cpus: 8
+memory: 16GiB
+disk: 100GiB
+
+images:
+  - location: "https://cloud-images.ubuntu.com/releases/noble/release/ubuntu-24.04-server-cloudimg-arm64.img"
+    arch: aarch64
+  - location: "https://cloud-images.ubuntu.com/releases/noble/release/ubuntu-24.04-server-cloudimg-amd64.img"
+    arch: x86_64
+
+mountType: virtiofs
+# The lantern/ folder is mounted writable at the same path by `make devbox-up`
+# (`--set .mounts=...`), because Lima needs an absolute path and this one has spaces.
+mounts: []
+
+# kind brings its own containerd inside Docker; Lima's bundled containerd is not needed.
+containerd:
+  system: false
+  user: false
+
+provision:
+  - mode: system
+    script: |
+      #!/bin/bash
+      set -euxo pipefail
+      export DEBIAN_FRONTEND=noninteractive
+      apt-get update
+      apt-get install -y --no-install-recommends \
+        ca-certificates curl jq zstd git make build-essential pkg-config \
+        docker.io \
+        clang llvm lld libelf-dev zlib1g-dev libbpf-dev \
+        linux-tools-common linux-tools-generic "linux-tools-$(uname -r)" \
+        iproute2 iptables conntrack ethtool tcpdump
+      systemctl enable --now docker
+      usermod -aG docker "{{.User}}"
+
+      # kind with several nodes needs more inotify watches than the default.
+      cat > /etc/sysctl.d/90-lantern-kind.conf <<'SYSCTL'
+      fs.inotify.max_user_watches = 524288
+      fs.inotify.max_user_instances = 512
+      SYSCTL
+      sysctl --system
+
+      ARCH=arm64
+      [ "$(uname -m)" = "x86_64" ] && ARCH=amd64
+      cd /tmp
+
+      KUBECTL_VERSION="$(curl -fsSL https://dl.k8s.io/release/stable.txt)"
+      curl -fsSLo kubectl "https://dl.k8s.io/release/${KUBECTL_VERSION}/bin/linux/${ARCH}/kubectl"
+      install -m 0755 kubectl /usr/local/bin/kubectl
+
+      KIND_VERSION="$(curl -fsSL https://api.github.com/repos/kubernetes-sigs/kind/releases/latest | jq -r .tag_name)"
+      curl -fsSLo kind "https://kind.sigs.k8s.io/dl/${KIND_VERSION}/kind-linux-${ARCH}"
+      install -m 0755 kind /usr/local/bin/kind
+
+      HELM_VERSION="$(curl -fsSL https://api.github.com/repos/helm/helm/releases/latest | jq -r .tag_name)"
+      curl -fsSLo helm.tgz "https://get.helm.sh/helm-${HELM_VERSION}-linux-${ARCH}.tar.gz"
+      tar -xzf helm.tgz
+      install -m 0755 "linux-${ARCH}/helm" /usr/local/bin/helm
+
+      GO_VERSION="$(curl -fsSL 'https://go.dev/dl/?mode=json' | jq -r '.[0].version')"
+      curl -fsSLo go.tgz "https://go.dev/dl/${GO_VERSION}.linux-${ARCH}.tar.gz"
+      rm -rf /usr/local/go
+      tar -C /usr/local -xzf go.tgz
+      echo 'export PATH=$PATH:/usr/local/go/bin:$HOME/go/bin' > /etc/profile.d/go.sh
+
+  - mode: user
+    script: |
+      #!/bin/bash
+      set -euxo pipefail
+      if [ ! -x "$HOME/.cargo/bin/rustup" ]; then
+        curl --proto '=https' --tlsv1.2 -fsSL https://sh.rustup.rs | sh -s -- -y --profile minimal
+      fi
+      source "$HOME/.cargo/env"
+      rustup toolchain install stable --component rustfmt,clippy
+      rustup toolchain install nightly --component rust-src
+      # bpf-linker: the project's prebuilt static (musl) release. `cargo install bpf-linker`
+      # fails on Ubuntu 24.04 because it wants a newer LLVM than the distro's LLVM 18.
+      if ! command -v bpf-linker >/dev/null; then
+        BL_ARCH="$(uname -m)"
+        BL_TAG="$(curl -fsSL https://api.github.com/repos/aya-rs/bpf-linker/releases/latest | jq -r .tag_name)"
+        curl -fsSL "https://github.com/aya-rs/bpf-linker/releases/download/${BL_TAG}/bpf-linker-${BL_ARCH}-unknown-linux-musl.tar.zst" \
+          | tar --zstd -xf - -C "$HOME/.cargo/bin"
+        bpf-linker --version
+      fi
+
+probes:
+  - description: "docker, kind, kubectl, helm, go, bpftool installed"
+    script: |
+      #!/bin/bash
+      set -eux -o pipefail
+      for c in docker kind kubectl helm bpftool; do
+        if ! timeout 60s bash -c "until command -v $c >/dev/null; do sleep 3; done"; then
+          echo >&2 "$c is not installed yet"; exit 1
+        fi
+      done
+      test -x /usr/local/go/bin/go
+    hint: See "/var/log/cloud-init-output.log" in the guest.
+
+message: |
+  Lantern dev box is up.
+  Shell:  limactl shell lantern
+  Check:  make devbox-check   (from the repo folder, on the Mac or inside the VM)

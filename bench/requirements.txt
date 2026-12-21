@@ -1,0 +1,2 @@
+hdrhistogram==0.10.8
+jsonschema==4.26.0

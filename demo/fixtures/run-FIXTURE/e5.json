@@ -1,0 +1,51 @@
+{
+  "fixture": true,
+  "note": "FIXTURE: shape only. Every value is [X]. Nothing here was measured.",
+  "experiment": "E5",
+  "title": "Overhead",
+  "date": "FIXTURE",
+  "commit": "FIXTURE",
+  "hardware": "[X]",
+  "kernel": "[X]",
+  "cpu_pinning": "[X]",
+  "n": "[X]",
+  "command": "FIXTURE (target named by WS-F)",
+  "trace_file": "FIXTURE",
+  "metrics": {
+    "load_rps": "[X]",
+    "arms": {
+      "agent_off": {
+        "p50_us": "[X]",
+        "p99_us": "[X]",
+        "p999_us": "[X]",
+        "agent_cpu_pct": "[X]",
+        "agent_rss_mib": "[X]",
+        "ring_drops_per_min": "[X]"
+      },
+      "probes_only": {
+        "p50_us": "[X]",
+        "p99_us": "[X]",
+        "p999_us": "[X]",
+        "agent_cpu_pct": "[X]",
+        "agent_rss_mib": "[X]",
+        "ring_drops_per_min": "[X]"
+      },
+      "sched_probes_off": {
+        "p50_us": "[X]",
+        "p99_us": "[X]",
+        "p999_us": "[X]",
+        "agent_cpu_pct": "[X]",
+        "agent_rss_mib": "[X]",
+        "ring_drops_per_min": "[X]"
+      },
+      "full": {
+        "p50_us": "[X]",
+        "p99_us": "[X]",
+        "p999_us": "[X]",
+        "agent_cpu_pct": "[X]",
+        "agent_rss_mib": "[X]",
+        "ring_drops_per_min": "[X]"
+      }
+    }
+  }
+}

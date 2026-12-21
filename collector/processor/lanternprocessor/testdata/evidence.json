@@ -1,0 +1,24 @@
+{
+  "pod_uid": "pod-1",
+  "node": "kind-worker",
+  "window_start_ns": 1000,
+  "window_end_ns": 2000,
+  "tcp": {
+    "retransmits": 3,
+    "rto_events": 1,
+    "syn_retries": 0,
+    "srtt_us_max": 1200,
+    "peers": [
+      {"peer": "10.0.0.9:8080", "retransmits": 3, "rto_events": 1, "syn_retries": 0, "srtt_us_max": 1200}
+    ]
+  },
+  "dns": [
+    {"qname_hash": "9f86d081884c7d65", "latency_us": 5000, "rcode": 0},
+    {"qname_hash": "60303ae22b998861", "latency_us": 700, "rcode": 3}
+  ],
+  "conntrack": {"drops": 0, "insert_failed": 0},
+  "cpu": {"runq_wait_us_total": 4000, "runq_wait_us_p99": 900, "throttled_us": 0, "nr_throttled": 0},
+  "psi": {"cpu_some_avg10": 1.5, "cpu_full_avg10": 0.2, "memory_some_avg10": 0, "io_some_avg10": 0.1},
+  "coverage": ["tcp", "dns", "conntrack", "cpu", "psi"],
+  "lossy": false
+}

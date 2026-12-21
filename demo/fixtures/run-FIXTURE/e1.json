@@ -1,0 +1,123 @@
+{
+  "fixture": true,
+  "note": "FIXTURE: shape only. Every value is [X]. Nothing here was measured.",
+  "experiment": "E1",
+  "title": "Attribution accuracy",
+  "date": "FIXTURE",
+  "commit": "FIXTURE",
+  "hardware": "[X]",
+  "kernel": "[X]",
+  "cpu_pinning": "[X]",
+  "n": "[X]",
+  "command": "make bench-attribution",
+  "trace_file": "FIXTURE",
+  "metrics": {
+    "confusion": {
+      "loss": {
+        "in_app": "[X]",
+        "cpu_sched": "[X]",
+        "cpu_throttle": "[X]",
+        "dns": "[X]",
+        "conntrack": "[X]",
+        "network": "[X]",
+        "downstream": "[X]",
+        "unknown": "[X]"
+      },
+      "delay": {
+        "in_app": "[X]",
+        "cpu_sched": "[X]",
+        "cpu_throttle": "[X]",
+        "dns": "[X]",
+        "conntrack": "[X]",
+        "network": "[X]",
+        "downstream": "[X]",
+        "unknown": "[X]"
+      },
+      "dns": {
+        "in_app": "[X]",
+        "cpu_sched": "[X]",
+        "cpu_throttle": "[X]",
+        "dns": "[X]",
+        "conntrack": "[X]",
+        "network": "[X]",
+        "downstream": "[X]",
+        "unknown": "[X]"
+      },
+      "conntrack": {
+        "in_app": "[X]",
+        "cpu_sched": "[X]",
+        "cpu_throttle": "[X]",
+        "dns": "[X]",
+        "conntrack": "[X]",
+        "network": "[X]",
+        "downstream": "[X]",
+        "unknown": "[X]"
+      },
+      "throttle": {
+        "in_app": "[X]",
+        "cpu_sched": "[X]",
+        "cpu_throttle": "[X]",
+        "dns": "[X]",
+        "conntrack": "[X]",
+        "network": "[X]",
+        "downstream": "[X]",
+        "unknown": "[X]"
+      },
+      "neighbour": {
+        "in_app": "[X]",
+        "cpu_sched": "[X]",
+        "cpu_throttle": "[X]",
+        "dns": "[X]",
+        "conntrack": "[X]",
+        "network": "[X]",
+        "downstream": "[X]",
+        "unknown": "[X]"
+      },
+      "compute": {
+        "in_app": "[X]",
+        "cpu_sched": "[X]",
+        "cpu_throttle": "[X]",
+        "dns": "[X]",
+        "conntrack": "[X]",
+        "network": "[X]",
+        "downstream": "[X]",
+        "unknown": "[X]"
+      },
+      "control": {
+        "in_app": "[X]",
+        "cpu_sched": "[X]",
+        "cpu_throttle": "[X]",
+        "dns": "[X]",
+        "conntrack": "[X]",
+        "network": "[X]",
+        "downstream": "[X]",
+        "unknown": "[X]"
+      }
+    },
+    "recall": {
+      "loss": "[X]",
+      "delay": "[X]",
+      "dns": "[X]",
+      "conntrack": "[X]",
+      "throttle": "[X]",
+      "neighbour": "[X]",
+      "compute": "[X]",
+      "control": "[X]"
+    },
+    "precision": {
+      "in_app": "[X]",
+      "cpu_sched": "[X]",
+      "cpu_throttle": "[X]",
+      "dns": "[X]",
+      "conntrack": "[X]",
+      "network": "[X]",
+      "downstream": "[X]",
+      "unknown": "[X]"
+    },
+    "baselines": {
+      "majority": "[X]",
+      "simple_rule": "[X]",
+      "per_service_correlation": "[X]"
+    }
+  }
+}

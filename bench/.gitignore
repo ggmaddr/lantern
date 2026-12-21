@@ -1,0 +1,3 @@
+.venv/
+.selftest/
+__pycache__/

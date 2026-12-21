@@ -1,0 +1,97 @@
+{
+  "fixture": true,
+  "note": "FIXTURE: shape only. Every value is [X]. Nothing here was measured.",
+  "experiment": "A-04",
+  "title": "Noisy neighbour, CPU-% HPA vs PSI HPA",
+  "date": "FIXTURE",
+  "commit": "FIXTURE",
+  "hardware": "[X]",
+  "kernel": "[X]",
+  "cpu_pinning": "[X]",
+  "n": "[X]",
+  "command": "FIXTURE (replay of E7 run)",
+  "trace_file": "FIXTURE",
+  "slo_ms": "[X]",
+  "arms": {
+    "cpu_hpa": {
+      "steps": {
+        "0": {
+          "replicas": "[X]",
+          "p99_ms": "[X]",
+          "nodes": {
+            "node-a": {
+              "psi_cpu_some_avg10": "[X]"
+            },
+            "node-b": {
+              "psi_cpu_some_avg10": "[X]"
+            }
+          }
+        },
+        "30": {
+          "replicas": "[X]",
+          "p99_ms": "[X]",
+          "nodes": {
+            "node-a": {
+              "psi_cpu_some_avg10": "[X]"
+            },
+            "node-b": {
+              "psi_cpu_some_avg10": "[X]"
+            }
+          }
+        },
+        "60": {
+          "replicas": "[X]",
+          "p99_ms": "[X]",
+          "nodes": {
+            "node-a": {
+              "psi_cpu_some_avg10": "[X]"
+            },
+            "node-b": {
+              "psi_cpu_some_avg10": "[X]"
+            }
+          }
+        }
+      }
+    },
+    "psi_hpa": {
+      "steps": {
+        "0": {
+          "replicas": "[X]",
+          "p99_ms": "[X]",
+          "nodes": {
+            "node-a": {
+              "psi_cpu_some_avg10": "[X]"
+            },
+            "node-b": {
+              "psi_cpu_some_avg10": "[X]"
+            }
+          }
+        },
+        "30": {
+          "replicas": "[X]",
+          "p99_ms": "[X]",
+          "nodes": {
+            "node-a": {
+              "psi_cpu_some_avg10": "[X]"
+            },
+            "node-b": {
+              "psi_cpu_some_avg10": "[X]"
+            }
+          }
+        },
+        "60": {
+          "replicas": "[X]",
+          "p99_ms": "[X]",
+          "nodes": {
+            "node-a": {
+              "psi_cpu_some_avg10": "[X]"
+            },
+            "node-b": {
+              "psi_cpu_some_avg10": "[X]"
+            }
+          }
+        }
+      }
+    }
+  }
+}

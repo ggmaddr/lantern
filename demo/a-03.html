@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en" data-manifest="results.json">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A-03 Test sheet: try to fool it · Lantern drawing set</title>
+<meta name="description" content="Cases where per-request fault attribution is expected to fail, shown honestly.">
+<link rel="stylesheet" href="css/sheet.css">
+<script>document.documentElement.classList.add("js")</script>
+<script type="module" src="js/sheet.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the drawing</a>
+<div class="sheet"><div class="sheet-inner">
+<header class="sheet-head">
+  <a class="mark" href="index.html">Lantern <span>+</span> Pressure</a>
+  <nav class="set-nav" aria-label="Drawing set">
+    <ol>
+      <li><a href="index.html"><b>A-00</b>Index</a></li>
+      <li><a href="a-01.html"><b>A-01</b>General arrangement</a></li>
+      <li><a href="a-02.html"><b>A-02</b>Section A–A</a></li>
+      <li><a href="a-03.html" aria-current="page"><b>A-03</b>Test sheet</a></li>
+      <li><a href="a-04.html"><b>A-04</b>Floor plan: Pressure</a></li>
+      <li><a href="a-05.html"><b>A-05</b>Schedule of results</a></li>
+    </ol>
+  </nav>
+</header>
+<div class="sheet-grid">
+<main id="main">
+  <div class="lede">
+    <h1>Test sheet: try to fool it</h1>
+    <p>Two faults at once, a fault the kernel can’t see, and a neighbour PSI can’t see. Clouds mark what was injected; the notes give what Lantern said.</p>
+  </div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><path id="cloud-mini" d="M0.0 0.0 A7.8 7.8 0 0 1 13.6 0.0 A7.8 7.8 0 0 1 27.3 0.0 A7.8 7.8 0 0 1 40.9 0.0 A7.8 7.8 0 0 1 54.6 0.0 A7.8 7.8 0 0 1 68.2 0.0 A7.8 7.8 0 0 1 81.9 0.0 A7.8 7.8 0 0 1 95.5 0.0 A7.8 7.8 0 0 1 109.2 0.0 A7.8 7.8 0 0 1 122.8 0.0 A7.8 7.8 0 0 1 136.5 0.0 A7.8 7.8 0 0 1 150.1 0.0 A7.8 7.8 0 0 1 163.8 0.0 A7.8 7.8 0 0 1 177.4 0.0 A7.8 7.8 0 0 1 191.1 0.0 A7.8 7.8 0 0 1 204.7 0.0 A7.8 7.8 0 0 1 218.4 0.0 A7.8 7.8 0 0 1 232.0 0.0 A8.6 8.6 0 0 1 232.0 15.0 A8.6 8.6 0 0 1 232.0 30.0 A7.8 7.8 0 0 1 218.4 30.0 A7.8 7.8 0 0 1 204.7 30.0 A7.8 7.8 0 0 1 191.1 30.0 A7.8 7.8 0 0 1 177.4 30.0 A7.8 7.8 0 0 1 163.8 30.0 A7.8 7.8 0 0 1 150.1 30.0 A7.8 7.8 0 0 1 136.5 30.0 A7.8 7.8 0 0 1 122.8 30.0 A7.8 7.8 0 0 1 109.2 30.0 A7.8 7.8 0 0 1 95.5 30.0 A7.8 7.8 0 0 1 81.9 30.0 A7.8 7.8 0 0 1 68.2 30.0 A7.8 7.8 0 0 1 54.6 30.0 A7.8 7.8 0 0 1 40.9 30.0 A7.8 7.8 0 0 1 27.3 30.0 A7.8 7.8 0 0 1 13.6 30.0 A7.8 7.8 0 0 1 0.0 30.0 A8.6 8.6 0 0 1 0.0 15.0 A8.6 8.6 0 0 1 0.0 0.0Z"/></defs></svg>
+  <div class="tests">
+  <figure class="view test">
+    <div class="drawing mini">
+<svg viewBox="0 0 300 240" role="group" aria-labelledby="t1-t t1-d">
+  <title id="t1-t">Loss and neighbour injected together</title><desc id="t1-d">Clouds on the network and runtime layers.</desc>
+  <rect class="ln" x="24" y="16" width="224" height="26"/><text class="lt-s" x="36" y="33">App</text><rect class="ln" x="24" y="42" width="224" height="26"/><text class="lt-s" x="36" y="59">Runtime · CPU</text><rect class="ln" x="24" y="68" width="224" height="26"/><text class="lt-s" x="36" y="85">Socket · DNS</text><rect class="ln" x="24" y="94" width="224" height="26"/><text class="lt-s" x="36" y="111">TCP</text><rect class="ln" x="24" y="120" width="224" height="26"/><text class="lt-s" x="36" y="137">Qdisc</text><rect class="ln" x="24" y="146" width="224" height="26"/><text class="lt-s" x="36" y="163">Node · conntrack</text><rect class="ln" x="24" y="172" width="224" height="26"/><text class="lt-s" x="36" y="189">NIC</text><rect class="ln" x="24" y="198" width="224" height="26"/><text class="lt-s" x="36" y="215">Network</text>
+  <g transform="translate(20 196)"><use href="#cloud-mini" class="cloud"/><g transform="translate(236 -10)"><path class="tri" d="M11 0 22 19H0Z"/><text class="tri-t" x="11" y="15" text-anchor="middle">1</text></g></g><g transform="translate(20 40)"><use href="#cloud-mini" class="cloud"/><g transform="translate(236 -10)"><path class="tri" d="M11 0 22 19H0Z"/><text class="tri-t" x="11" y="15" text-anchor="middle">6</text></g></g>
+</svg>
+    </div>
+    <figcaption class="view-title">
+      <span class="bubble" aria-hidden="true"><span>1</span><span>A-03</span></span>
+      <h2>Two faults at once: loss + neighbour</h2>
+      <span class="scale" data-view-scale>E2 · result: not yet measured</span>
+    </figcaption>
+    <div class="rev-note test-note"><dl><dt>Lantern’s verdict</dt><dd><a class="v" href="fixtures/run-FIXTURE/e2.json#metrics.loss_neighbour.verdict" data-src="e2#metrics.loss_neighbour.verdict">[X]</a></dd><dt>Runner-up</dt><dd><a class="v" href="fixtures/run-FIXTURE/e2.json#metrics.loss_neighbour.runner_up" data-src="e2#metrics.loss_neighbour.runner_up">[X]</a></dd><dt>Confidence</dt><dd><a class="v" href="fixtures/run-FIXTURE/e2.json#metrics.loss_neighbour.confidence" data-src="e2#metrics.loss_neighbour.confidence">[X]</a></dd><dt>Runs naming both</dt><dd><a class="v" href="fixtures/run-FIXTURE/e2.json#metrics.loss_neighbour.both_named" data-src="e2#metrics.loss_neighbour.both_named">[X]</a></dd><dt>Runs</dt><dd><a class="v" href="fixtures/run-FIXTURE/e2.json#metrics.loss_neighbour.runs" data-src="e2#metrics.loss_neighbour.runs">[X]</a></dd></dl><p class="small">A good answer names both kinds and lowers its confidence. Naming only one is a partial miss.</p></div>
+  </figure>
+  <figure class="view test">
+    <div class="drawing mini">
+<svg viewBox="0 0 300 240" role="group" aria-labelledby="t2-t t2-d">
+  <title id="t2-t">Slow DNS and CPU throttle injected together</title><desc id="t2-d">Clouds on the socket and runtime layers.</desc>
+  <rect class="ln" x="24" y="16" width="224" height="26"/><text class="lt-s" x="36" y="33">App</text><rect class="ln" x="24" y="42" width="224" height="26"/><text class="lt-s" x="36" y="59">Runtime · CPU</text><rect class="ln" x="24" y="68" width="224" height="26"/><text class="lt-s" x="36" y="85">Socket · DNS</text><rect class="ln" x="24" y="94" width="224" height="26"/><text class="lt-s" x="36" y="111">TCP</text><rect class="ln" x="24" y="120" width="224" height="26"/><text class="lt-s" x="36" y="137">Qdisc</text><rect class="ln" x="24" y="146" width="224" height="26"/><text class="lt-s" x="36" y="163">Node · conntrack</text><rect class="ln" x="24" y="172" width="224" height="26"/><text class="lt-s" x="36" y="189">NIC</text><rect class="ln" x="24" y="198" width="224" height="26"/><text class="lt-s" x="36" y="215">Network</text>
+  <g transform="translate(20 66)"><use href="#cloud-mini" class="cloud"/><g transform="translate(236 -10)"><path class="tri" d="M11 0 22 19H0Z"/><text class="tri-t" x="11" y="15" text-anchor="middle">3</text></g></g><g transform="translate(20 40)"><use href="#cloud-mini" class="cloud"/><g transform="translate(236 -10)"><path class="tri" d="M11 0 22 19H0Z"/><text class="tri-t" x="11" y="15" text-anchor="middle">5</text></g></g>
+</svg>
+    </div>
+    <figcaption class="view-title">
+      <span class="bubble" aria-hidden="true"><span>2</span><span>A-03</span></span>
+      <h2>Two faults at once: DNS + throttle</h2>
+      <span class="scale" data-view-scale>E2 · result: not yet measured</span>
+    </figcaption>
+    <div class="rev-note test-note"><dl><dt>Lantern’s verdict</dt><dd><a class="v" href="fixtures/run-FIXTURE/e2.json#metrics.dns_throttle.verdict" data-src="e2#metrics.dns_throttle.verdict">[X]</a></dd><dt>Runner-up</dt><dd><a class="v" href="fixtures/run-FIXTURE/e2.json#metrics.dns_throttle.runner_up" data-src="e2#metrics.dns_throttle.runner_up">[X]</a></dd><dt>Confidence</dt><dd><a class="v" href="fixtures/run-FIXTURE/e2.json#metrics.dns_throttle.confidence" data-src="e2#metrics.dns_throttle.confidence">[X]</a></dd><dt>Runs naming both</dt><dd><a class="v" href="fixtures/run-FIXTURE/e2.json#metrics.dns_throttle.both_named" data-src="e2#metrics.dns_throttle.both_named">[X]</a></dd><dt>Runs</dt><dd><a class="v" href="fixtures/run-FIXTURE/e2.json#metrics.dns_throttle.runs" data-src="e2#metrics.dns_throttle.runs">[X]</a></dd></dl><p class="small">Throttling also slows the resolver’s thread, so the two kinds overlap in time. Expect confusion here.</p></div>
+  </figure>
+  <figure class="view test">
+    <div class="drawing mini">
+<svg viewBox="0 0 300 240" role="group" aria-labelledby="t3-t t3-d">
+  <title id="t3-t">In-app compute</title><desc id="t3-d">One cloud on the app layer; the kernel layers should stay clean.</desc>
+  <rect class="ln" x="24" y="16" width="224" height="26"/><text class="lt-s" x="36" y="33">App</text><rect class="ln" x="24" y="42" width="224" height="26"/><text class="lt-s" x="36" y="59">Runtime · CPU</text><rect class="ln" x="24" y="68" width="224" height="26"/><text class="lt-s" x="36" y="85">Socket · DNS</text><rect class="ln" x="24" y="94" width="224" height="26"/><text class="lt-s" x="36" y="111">TCP</text><rect class="ln" x="24" y="120" width="224" height="26"/><text class="lt-s" x="36" y="137">Qdisc</text><rect class="ln" x="24" y="146" width="224" height="26"/><text class="lt-s" x="36" y="163">Node · conntrack</text><rect class="ln" x="24" y="172" width="224" height="26"/><text class="lt-s" x="36" y="189">NIC</text><rect class="ln" x="24" y="198" width="224" height="26"/><text class="lt-s" x="36" y="215">Network</text>
+  <g transform="translate(20 14)"><use href="#cloud-mini" class="cloud"/><g transform="translate(236 -10)"><path class="tri" d="M11 0 22 19H0Z"/><text class="tri-t" x="11" y="15" text-anchor="middle">7</text></g></g>
+</svg>
+    </div>
+    <figcaption class="view-title">
+      <span class="bubble" aria-hidden="true"><span>3</span><span>A-03</span></span>
+      <h2>No kernel signal: in-app compute</h2>
+      <span class="scale" data-view-scale>E3 · result: not yet measured</span>
+    </figcaption>
+    <div class="rev-note test-note"><dl><dt>Lantern’s verdict</dt><dd><a class="v" href="fixtures/run-FIXTURE/e3.json#metrics.compute.verdict" data-src="e3#metrics.compute.verdict">[X]</a></dd><dt>Runs named in_app</dt><dd><a class="v" href="fixtures/run-FIXTURE/e3.json#metrics.compute.named_in_app_pct" data-src="e3#metrics.compute.named_in_app_pct" data-unit=" %">[X]</a></dd><dt>Runs</dt><dd><a class="v" href="fixtures/run-FIXTURE/e3.json#metrics.compute.runs" data-src="e3#metrics.compute.runs">[X]</a></dd></dl><p class="small">The SRE book’s App Engine case: the slowness is the app’s own work. Blaming any kernel layer is wrong.</p></div>
+  </figure>
+  <figure class="view test">
+    <div class="drawing mini">
+<svg viewBox="0 0 300 240" role="group" aria-labelledby="t4-t t4-d">
+  <title id="t4-t">L3 cache thrash neighbour</title><desc id="t4-d">A node with the victim pod and a cache-thrashing neighbour, clouded. Pressure stall information is not expected to see this.</desc>
+  <rect class="ln-h" x="24" y="16" width="252" height="208"/><rect class="ln" x="30" y="22" width="240" height="196"/>
+  <text class="lt-s" x="44" y="44">Node-A</text>
+  <rect class="ln paper-fill" x="44" y="80" width="96" height="56"/><text class="lt-s" x="54" y="104">Pod · api</text><text class="note" x="54" y="124">victim</text>
+  <rect class="ln paper-fill" x="160" y="80" width="96" height="56"/><text class="lt-s" x="170" y="104">L3 thrash</text><text class="note" x="170" y="124">neighbour</text>
+  <g transform="translate(154 74)"><path class="cloud" d="M0.0 0.0 A7.8 7.8 0 0 1 13.5 0.0 A7.8 7.8 0 0 1 27.0 0.0 A7.8 7.8 0 0 1 40.5 0.0 A7.8 7.8 0 0 1 54.0 0.0 A7.8 7.8 0 0 1 67.5 0.0 A7.8 7.8 0 0 1 81.0 0.0 A7.8 7.8 0 0 1 94.5 0.0 A7.8 7.8 0 0 1 108.0 0.0 A7.8 7.8 0 0 1 108.0 13.6 A7.8 7.8 0 0 1 108.0 27.2 A7.8 7.8 0 0 1 108.0 40.8 A7.8 7.8 0 0 1 108.0 54.4 A7.8 7.8 0 0 1 108.0 68.0 A7.8 7.8 0 0 1 94.5 68.0 A7.8 7.8 0 0 1 81.0 68.0 A7.8 7.8 0 0 1 67.5 68.0 A7.8 7.8 0 0 1 54.0 68.0 A7.8 7.8 0 0 1 40.5 68.0 A7.8 7.8 0 0 1 27.0 68.0 A7.8 7.8 0 0 1 13.5 68.0 A7.8 7.8 0 0 1 0.0 68.0 A7.8 7.8 0 0 1 0.0 54.4 A7.8 7.8 0 0 1 0.0 40.8 A7.8 7.8 0 0 1 0.0 27.2 A7.8 7.8 0 0 1 0.0 13.6 A7.8 7.8 0 0 1 0.0 0.0Z"/></g>
+  <g transform="translate(250 60)"><path class="tri" d="M11 0 22 19H0Z"/><text class="tri-t" x="11" y="15" text-anchor="middle">8</text></g>
+  <text class="note" x="44" y="170">CPU PSI: does it move?</text>
+  <text class="note" x="44" y="190">victim p99: does it move?</text>
+</svg>
+    </div>
+    <figcaption class="view-title">
+      <span class="bubble" aria-hidden="true"><span>4</span><span>A-03</span></span>
+      <h2>Honest negative: L3 cache thrash</h2>
+      <span class="scale" data-view-scale>E10 · result: not yet measured</span>
+    </figcaption>
+    <div class="rev-note test-note"><dl><dt>CPU PSI change</dt><dd><a class="v" href="fixtures/run-FIXTURE/e10.json#metrics.psi_cpu_some_change" data-src="e10#metrics.psi_cpu_some_change">[X]</a></dd><dt>Victim p99 change</dt><dd><a class="v" href="fixtures/run-FIXTURE/e10.json#metrics.victim_p99_change_pct" data-src="e10#metrics.victim_p99_change_pct" data-unit=" %">[X]</a></dd><dt>Runs</dt><dd><a class="v" href="fixtures/run-FIXTURE/e10.json#metrics.runs" data-src="e10#metrics.runs">[X]</a></dd></dl><p class="small">PSI counts time waiting for CPU, not cache misses. If the victim slows while PSI stays flat, Pressure can’t see this neighbour, and the page says so.</p></div>
+  </figure>
+  </div>
+</main>
+<aside class="notes" aria-label="Notes and title block">
+<section>
+  <h2>Why this sheet exists</h2>
+  <p>Accuracy on clean, single faults flatters any tool. These four tests are where Lantern is expected to be unsure or wrong. Whatever they show stays on this sheet.</p>
+</section>
+<section>
+  <h2>Reading the numbers</h2>
+  <ul>
+    <li>Two-fault runs have no single right answer. The test scores whether both kinds are named and whether confidence drops.</li>
+    <li>“No kernel signal” proves the fallback works only if the kernel layers stay quiet in the same runs.</li>
+    <li>Accuracy on injected faults is not accuracy in production.</li>
+  </ul>
+</section>
+<div class="stamp" data-stamp data-state="fixture">Preliminary: fixture data <span>Every value is [X]. Nothing on this sheet is measured yet.</span></div>
+<footer class="titleblock" data-tb-src="e2" aria-label="Title block">
+  <div><span class="k">Sheet</span><span class="d sheetno">A-03</span></div>
+  <div><span class="k">Project</span><span class="d ttl">Lantern + Pressure</span><span class="k" style="margin-top:4px">Set of A-00 to A-05</span></div>
+  <div class="wide"><span class="k">Title</span><span class="d ttl">Test sheet: try to fool it</span></div>
+  <div><span class="k">Revision (commit)</span><span class="d" data-tb="commit">[X]</span></div>
+  <div><span class="k">n (runs)</span><span class="d" data-tb="n">[X]</span></div>
+  <div class="wide"><span class="k">Data (file · hash)</span><a class="d" data-tb-link href="fixtures/run-FIXTURE/e2.json"><span data-tb="data">e2.json · sha256 [X]</span></a></div>
+  <div class="wide"><span class="k">Hardware · kernel</span><span class="d"><span data-tb="hardware">[X]</span> · <span data-tb="kernel">[X]</span></span></div>
+  <div><span class="k">Scale</span><span class="d" data-tb="scale">NTS</span></div>
+  <div><span class="k">Command</span><span class="d" data-tb="command">[X]</span></div>
+</footer>
+</aside>
+</div>
+</div></div>
+</body>
+</html>

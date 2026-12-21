@@ -1,0 +1,199 @@
+{{- if .Values.adapter.enabled }}
+{{- $ctx := dict "root" . "name" "adapter" }}
+{{- $name := include "lantern.component" $ctx }}
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: {{ $name }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "lantern.labels" . | nindent 4 }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: {{ $name }}-reader
+  labels:
+    {{- include "lantern.labels" . | nindent 4 }}
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "namespaces"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["discovery.k8s.io"]
+    resources: ["endpointslices"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: {{ $name }}-reader
+  labels:
+    {{- include "lantern.labels" . | nindent 4 }}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: {{ $name }}-reader
+subjects:
+  - kind: ServiceAccount
+    name: {{ $name }}
+    namespace: {{ .Release.Namespace }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: {{ $name }}-auth-delegator
+  labels:
+    {{- include "lantern.labels" . | nindent 4 }}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: system:auth-delegator
+subjects:
+  - kind: ServiceAccount
+    name: {{ $name }}
+    namespace: {{ .Release.Namespace }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: {{ $name }}-auth-reader
+  namespace: kube-system
+  labels:
+    {{- include "lantern.labels" . | nindent 4 }}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: extension-apiserver-authentication-reader
+subjects:
+  - kind: ServiceAccount
+    name: {{ $name }}
+    namespace: {{ .Release.Namespace }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: {{ $name }}-custom-metrics-reader
+  labels:
+    {{- include "lantern.labels" . | nindent 4 }}
+rules:
+  - apiGroups: ["custom.metrics.k8s.io"]
+    resources: ["*"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: {{ $name }}-hpa-custom-metrics
+  labels:
+    {{- include "lantern.labels" . | nindent 4 }}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: {{ $name }}-custom-metrics-reader
+subjects:
+  - kind: ServiceAccount
+    name: {{ .Values.adapter.hpaServiceAccount.name }}
+    namespace: {{ .Values.adapter.hpaServiceAccount.namespace }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $name }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "lantern.componentLabels" $ctx | nindent 4 }}
+spec:
+  replicas: {{ .Values.adapter.replicas }}
+  selector:
+    matchLabels:
+      {{- include "lantern.selectorLabels" $ctx | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "lantern.selectorLabels" $ctx | nindent 8 }}
+    spec:
+      serviceAccountName: {{ $name }}
+      {{- include "lantern.imagePullSecrets" . | nindent 6 }}
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: adapter
+          image: {{ include "lantern.image" (dict "root" . "image" .Values.adapter.image) }}
+          imagePullPolicy: {{ .Values.adapter.image.pullPolicy }}
+          args:
+            - --secure-port={{ .Values.adapter.securePort }}
+            - --cert-dir=/tmp/certs
+          env:
+            - name: LANTERN_AGENT_SERVICE
+              value: {{ include "lantern.agentServiceName" . }}.{{ .Release.Namespace }}.svc
+            - name: LANTERN_AGENT_PORT
+              value: {{ .Values.agent.port | quote }}
+          ports:
+            - name: https
+              containerPort: {{ .Values.adapter.securePort }}
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: https
+              scheme: HTTPS
+          livenessProbe:
+            httpGet:
+              path: /livez
+              port: https
+              scheme: HTTPS
+            initialDelaySeconds: 15
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            {{- toYaml .Values.adapter.resources | nindent 12 }}
+          volumeMounts:
+            - name: certs
+              mountPath: /tmp/certs
+      volumes:
+        - name: certs
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $name }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "lantern.labels" . | nindent 4 }}
+spec:
+  selector:
+    {{- include "lantern.selectorLabels" $ctx | nindent 4 }}
+  ports:
+    - name: https
+      port: 443
+      targetPort: https
+{{- range $i, $version := .Values.adapter.apiService.versions }}
+---
+apiVersion: apiregistration.k8s.io/v1
+kind: APIService
+metadata:
+  name: {{ $version }}.custom.metrics.k8s.io
+  labels:
+    {{- include "lantern.labels" $ | nindent 4 }}
+spec:
+  group: custom.metrics.k8s.io
+  version: {{ $version }}
+  service:
+    name: {{ $name }}
+    namespace: {{ $.Release.Namespace }}
+    port: 443
+  groupPriorityMinimum: 100
+  versionPriority: {{ sub 200 (mul $i 100) }}
+  {{- if $.Values.adapter.apiService.insecureSkipTLSVerify }}
+  insecureSkipTLSVerify: true
+  {{- else }}
+  caBundle: {{ required "adapter.apiService.caBundle is required when insecureSkipTLSVerify is false" $.Values.adapter.apiService.caBundle }}
+  {{- end }}
+{{- end }}
+{{- end }}

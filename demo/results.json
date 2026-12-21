@@ -1,0 +1,15 @@
+{
+  "label": "FIXTURE",
+  "fixture": true,
+  "base": "fixtures/run-FIXTURE/",
+  "files": {
+    "e1": "e1.json",
+    "e2": "e2.json",
+    "e3": "e3.json",
+    "e5": "e5.json",
+    "e7": "e7.json",
+    "e10": "e10.json",
+    "a02": "a02-replay.json",
+    "a04": "a04-replay.json"
+  }
+}

@@ -1,0 +1,14 @@
+# A pod that opts in to lantern-scheduler. make go-scheduler-kind waits for
+# it to be scheduled.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: lantern-scheduler-test
+  namespace: default
+  labels:
+    lantern.io/latency-critical: "true"
+spec:
+  schedulerName: lantern-scheduler
+  containers:
+    - name: pause
+      image: registry.k8s.io/pause:3.10

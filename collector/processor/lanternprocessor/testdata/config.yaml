@@ -1,0 +1,10 @@
+lantern:
+lantern/custom:
+  agent_endpoint: "http://{node}.agents.lantern.svc:9464"
+  agent_endpoints:
+    kind-worker: "http://127.0.0.1:9464"
+  timeout: 100ms
+  slow_threshold: 250ms
+  window_padding: 20ms
+  max_concurrency: 4
+  span_events: false

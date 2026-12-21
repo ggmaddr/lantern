@@ -1,0 +1,4 @@
+region             = "us-east-1"
+kubernetes_version = "check-aws-eks-describe-cluster-versions"
+node_count         = 2
+expires_on         = "2026-12-21"

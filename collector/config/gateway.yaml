@@ -1,0 +1,46 @@
+# Gateway tier (Deployment behind the loadbalancing exporter).
+# Pipeline (DESIGN.md 4.3): otlp -> tail_sampling -> lantern -> otlp.
+# k8sattributes ran in the first tier (config/loadbalancer.yaml), so spans
+# arrive with k8s.node.name and k8s.pod.uid already set.
+# Thresholds and timeouts are placeholders to tune in M4, not measured.
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+
+processors:
+  memory_limiter:
+    check_interval: 1s
+    limit_percentage: 80
+    spike_limit_percentage: 20
+  tail_sampling:
+    decision_wait: 30s
+    policies:
+      - name: slow
+        type: latency
+        latency:
+          threshold_ms: 200
+      - name: baseline
+        type: probabilistic
+        probabilistic:
+          sampling_percentage: 1
+  lantern:
+    agent_endpoint: ${env:LANTERN_AGENT_ENDPOINT}
+    timeout: 250ms
+    slow_threshold: 200ms
+    window_padding: 50ms
+  batch:
+
+exporters:
+  otlp:
+    endpoint: ${env:TRACE_STORE_ENDPOINT}
+    tls:
+      insecure: true
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [memory_limiter, tail_sampling, lantern, batch]
+      exporters: [otlp]

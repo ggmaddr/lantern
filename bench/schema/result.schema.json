@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lantern.local/bench/schema/result.schema.json",
+  "title": "Lantern bench result",
+  "description": "One file per experiment run: bench/results/<date>-<commit>/<experiment>.json. Written only by bench/lib/result.py. DESIGN.md section 6 names the required top-level fields.",
+  "type": "object",
+  "required": [
+    "schema_version", "experiment", "title", "status", "date", "commit",
+    "command", "n", "hardware", "kernel", "cpu_pinning", "limits", "metrics"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1 },
+    "experiment": {
+      "description": "e0 is the pipeline self-test; e1..e11 and e1b match DESIGN.md section 11.",
+      "type": "string",
+      "pattern": "^e(0|1b?|[2-9]|10|11)$"
+    },
+    "title": { "type": "string", "minLength": 1 },
+    "status": {
+      "description": "Failed and partial runs are kept, not deleted.",
+      "enum": ["ok", "partial", "failed"]
+    },
+    "date": { "type": "string", "format": "date-time" },
+    "commit": {
+      "type": "object",
+      "required": ["sha", "dirty"],
+      "additionalProperties": false,
+      "properties": {
+        "sha": { "type": "string", "pattern": "^([0-9a-f]{7,40}|unknown)$" },
+        "dirty": { "type": "boolean", "description": "true if lantern/ had uncommitted or untracked changes" }
+      }
+    },
+    "command": { "type": "string", "minLength": 1, "description": "The one command that reproduces this file" },
+    "n": { "type": "integer", "minimum": 1, "description": "Independent runs behind the metrics" },
+    "duration_s": { "type": "number", "minimum": 0, "description": "Wall time of the whole experiment" },
+    "hardware": {
+      "type": "object",
+      "required": ["arch", "cpu_model", "logical_cpus", "mem_total_bytes", "virtualization"],
+      "properties": {
+        "arch": { "type": "string" },
+        "cpu_model": { "type": "string" },
+        "logical_cpus": { "type": "integer", "minimum": 1 },
+        "mem_total_bytes": { "type": ["integer", "null"] },
+        "virtualization": { "type": "string" }
+      }
+    },
+    "kernel": {
+      "type": "object",
+      "required": ["os", "release", "btf", "psi"],
+      "properties": {
+        "os": { "type": "string" },
+        "release": { "type": "string" },
+        "btf": { "type": "boolean" },
+        "psi": { "type": "boolean" }
+      }
+    },
+    "cpu_pinning": {
+      "type": "object",
+      "required": ["method", "roles"],
+      "properties": {
+        "method": { "enum": ["taskset", "cpuset", "none"] },
+        "roles": {
+          "type": "object",
+          "description": "role -> CPU list, e.g. {\"app\": \"2-3\", \"loadgen\": \"4-5\"}",
+          "additionalProperties": { "type": "string", "pattern": "^[0-9]+([-,][0-9]+)*$" }
+        }
+      }
+    },
+    "load": {
+      "type": "object",
+      "required": ["open_loop"],
+      "properties": {
+        "open_loop": { "type": "boolean", "description": "Fixed arrival schedule (no coordinated omission)" },
+        "rate_rps": { "type": "number", "exclusiveMinimum": 0 },
+        "duration_s": { "type": "number", "exclusiveMinimum": 0 },
+        "warmup_s": { "type": "number", "minimum": 0 },
+        "tool": { "type": "string" }
+      }
+    },
+    "limits": {
+      "type": "array",
+      "description": "Honest limits of this run, in plain words. May be empty, never missing.",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "inputs": {
+      "type": "array",
+      "description": "Raw files the metrics came from (histograms, fault logs, traces)",
+      "items": {
+        "type": "object",
+        "required": ["path", "sha256"],
+        "additionalProperties": false,
+        "properties": {
+          "path": { "type": "string" },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+        }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "$ref": "#/$defs/metric" }
+    },
+    "notes": { "type": "string" }
+  },
+  "$defs": {
+    "placeholder_free_string": {
+      "type": "string",
+      "not": { "pattern": "\\[X\\]" },
+      "description": "A measured result never holds the [X] placeholder"
+    },
+    "metric": {
+      "anyOf": [
+        { "type": "number" },
+        { "type": "boolean" },
+        { "$ref": "#/$defs/placeholder_free_string" },
+        { "$ref": "#/$defs/estimate" },
+        { "$ref": "#/$defs/latency" },
+        { "type": "array", "items": { "$ref": "#/$defs/metric" } },
+        {
+          "type": "object",
+          "not": { "anyOf": [{ "required": ["value"] }, { "required": ["p99"] }] },
+          "additionalProperties": { "$ref": "#/$defs/metric" }
+        }
+      ]
+    },
+    "estimate": {
+      "type": "object",
+      "description": "A number with its n and (when n >= 2) a confidence interval. Made by bench/lib/ci.py.",
+      "required": ["value", "unit", "n"],
+      "additionalProperties": false,
+      "properties": {
+        "value": { "type": "number" },
+        "unit": { "type": "string" },
+        "n": { "type": "integer", "minimum": 1 },
+        "ci_note": { "type": "string" },
+        "ci": {
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "required": ["low", "high", "level", "method"],
+              "additionalProperties": false,
+              "properties": {
+                "low": { "type": "number" },
+                "high": { "type": "number" },
+                "level": { "type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1 },
+                "method": { "type": "string" },
+                "statistic": { "type": "string" },
+                "resamples": { "type": "integer", "minimum": 1 },
+                "seed": { "type": "integer" }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "latency": {
+      "type": "object",
+      "description": "Merged HdrHistogram summary. Made by bench/lib/hdr.py.",
+      "required": ["unit", "count", "p50", "p99", "p999", "max", "source"],
+      "additionalProperties": false,
+      "properties": {
+        "unit": { "enum": ["ns", "us", "ms"] },
+        "count": { "type": "integer", "minimum": 1 },
+        "min": { "type": "number" },
+        "mean": { "type": "number" },
+        "max": { "type": "number" },
+        "p50": { "type": "number" },
+        "p90": { "type": "number" },
+        "p99": { "type": "number" },
+        "p999": { "type": "number" },
+        "p9999": { "type": "number" },
+        "source": {
+          "type": "object",
+          "required": ["tool", "files"],
+          "properties": {
+            "tool": { "type": "string" },
+            "histograms_merged": { "type": "integer", "minimum": 1 },
+            "significant_figures": { "type": "integer" },
+            "files": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["path", "sha256"],
+                "properties": {
+                  "path": { "type": "string" },
+                  "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

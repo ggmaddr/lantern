@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en" data-manifest="results.json">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A-01 General arrangement · Lantern drawing set</title>
+<meta name="description" content="Plan of the Lantern cluster: nodes, agents, collector, adapter and scheduler.">
+<link rel="stylesheet" href="css/sheet.css">
+<script>document.documentElement.classList.add("js")</script>
+<script type="module" src="js/sheet.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the drawing</a>
+<div class="sheet"><div class="sheet-inner">
+<header class="sheet-head">
+  <a class="mark" href="index.html">Lantern <span>+</span> Pressure</a>
+  <nav class="set-nav" aria-label="Drawing set">
+    <ol>
+      <li><a href="index.html"><b>A-00</b>Index</a></li>
+      <li><a href="a-01.html" aria-current="page"><b>A-01</b>General arrangement</a></li>
+      <li><a href="a-02.html"><b>A-02</b>Section A–A</a></li>
+      <li><a href="a-03.html"><b>A-03</b>Test sheet</a></li>
+      <li><a href="a-04.html"><b>A-04</b>Floor plan: Pressure</a></li>
+      <li><a href="a-05.html"><b>A-05</b>Schedule of results</a></li>
+    </ol>
+  </nav>
+</header>
+<div class="sheet-grid">
+<main id="main">
+  <div class="lede">
+    <h1>General arrangement: what runs where</h1>
+    <p>Two nodes seen from above. Read the system in thirty seconds: the agent under every node, the collector that asks it about slow spans, and the Pressure parts that scale and place pods.</p>
+  </div>
+  <figure class="view">
+    <div class="drawing">
+<svg viewBox="0 0 1000 600" role="group" aria-labelledby="a01-t a01-d">
+  <title id="a01-t">General arrangement: plan of the cluster</title>
+  <desc id="a01-d">Two nodes seen from above. Each runs a Lantern agent under its pods. Below the nodes sit the OpenTelemetry collector with the Lantern processor, the metrics adapter that feeds the HPA, and the Lantern scheduler. Section A–A cuts through the api pod and is drawn on sheet A-02.</desc>
+  <defs>
+    <pattern id="hatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" class="ln-f"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0 1.5 10 5 0 8.5Z" class="ink-fill"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 1.5 10 5 0 8.5Z" style="fill:var(--line)"/>
+    </marker>
+  </defs>
+  <rect class="ln-cl" x="12" y="12" width="976" height="576"/>
+  <text class="lt-s" x="28" y="38">Cluster boundary · kind on the dev VM, then GKE and EKS</text>
+  <g>
+    <rect class="ln-h" x="40" y="56" width="440" height="300"/><rect class="ln" x="46" y="62" width="428" height="288"/><text class="lt" x="60" y="86">Node-A</text>
+    <rect class="ln paper-fill" x="80" y="136" width="120" height="64"/><text class="lt-s" x="92" y="162">Pod · gateway</text><text class="note" x="92" y="182">OTel Go SDK</text><rect class="ln paper-fill" x="240" y="136" width="120" height="64"/><text class="lt-s" x="252" y="162">Pod · api</text><text class="note" x="252" y="182">OTel Go SDK</text>
+    <rect class="ln-hid" x="60" y="248" width="400" height="34"/>
+    <text class="note" x="74" y="270">kernel: tracepoints, cgroupfs</text>
+    <rect class="ink ink-tint" x="60" y="294" width="400" height="44"/>
+    <text class="lt" x="74" y="314" style="fill:var(--ink)">Lantern agent</text>
+    <text class="note" x="74" y="330">Rust, aya · DaemonSet · evidence store</text>
+  </g>
+  <g>
+    <rect class="ln-h" x="520" y="56" width="440" height="300"/><rect class="ln" x="526" y="62" width="428" height="288"/><text class="lt" x="540" y="86">Node-B</text>
+    <rect class="ln paper-fill" x="560" y="136" width="120" height="64"/><text class="lt-s" x="572" y="162">Pod · store</text><text class="note" x="572" y="182">OTel Go SDK</text><rect class="ln-hid paper-fill" x="720" y="136" width="120" height="64"/><text class="lt-s" x="732" y="162">Pod · neighbour</text><text class="note" x="732" y="182">fault 6 only</text>
+    <rect class="ln-hid" x="540" y="248" width="400" height="34"/>
+    <text class="note" x="554" y="270">kernel: tracepoints, cgroupfs</text>
+    <rect class="ink ink-tint" x="540" y="294" width="400" height="44"/>
+    <text class="lt" x="554" y="314" style="fill:var(--ink)">Lantern agent</text>
+    <text class="note" x="554" y="330">Rust, aya · DaemonSet · evidence store</text>
+  </g>
+  <line class="ink" x1="200" y1="168" x2="238" y2="168" marker-end="url(#arr)"/>
+  <line class="ink" x1="360" y1="168" x2="558" y2="168" marker-end="url(#arr)"/>
+  <text class="lt-s" x="400" y="160" style="fill:var(--ink)">Request</text>
+  <line class="ln-cl" x1="344" y1="110" x2="344" y2="350" style="stroke-width:2"/>
+  <path d="M344 350l-7-12h14z" style="fill:var(--line)"/>
+  <a href="a-02.html" aria-label="Section A, drawn on sheet A-02"><g><circle class="ln paper-fill" cx="344" cy="88" r="22"/><line class="ln" x1="322" y1="88" x2="366" y2="88"/><text class="mono" x="344" y="82" text-anchor="middle">A</text><text class="mono" x="344" y="103" text-anchor="middle" style="fill:var(--ink)">A-02</text></g></a>
+  <rect class="ln" x="40" y="448" width="440" height="96"/>
+  <text class="lt" x="60" y="476">OTel collector · gateway</text>
+  <text class="note" x="60" y="498">otlp → k8sattributes → tail_sampling →</text>
+  <text class="note" x="60" y="518">lanternprocessor (Go): verdict on slow spans</text>
+  <rect class="ln" x="520" y="448" width="200" height="96"/>
+  <text class="lt" x="540" y="476">Metrics adapter</text>
+  <text class="note" x="540" y="498">Go · pods/lantern_pressure</text>
+  <text class="note" x="540" y="518">feeds the stock HPA</text>
+  <rect class="ln" x="740" y="448" width="220" height="96"/>
+  <text class="lt" x="760" y="476">Lantern scheduler</text>
+  <text class="note" x="760" y="498">Go · Score plugin</text>
+  <text class="note" x="760" y="518">second scheduler, opt-in pods</text>
+  <line class="ln" x1="120" y1="356" x2="120" y2="446" marker-end="url(#arr-g)"/>
+  <text class="note" x="128" y="420">spans (OTLP)</text>
+  <path class="ln" d="M600 356V424H460V446" marker-end="url(#arr-g)"/>
+  <path class="ink-d" d="M420 448V340" marker-end="url(#arr)"/>
+  <text class="note" x="412" y="396" text-anchor="end" style="fill:var(--ink)">evidence query,</text>
+  <text class="note" x="412" y="412" text-anchor="end" style="fill:var(--ink)">slow spans only</text>
+  <path class="ink-d" d="M480 496H500V316H538" marker-end="url(#arr)"/>
+  <path class="ln" d="M660 338V446" marker-end="url(#arr-g)"/>
+  <text class="note" x="668" y="404">PSI per pod</text>
+  <path class="ln" d="M850 446V358" marker-end="url(#arr-g)"/>
+  <text class="note" x="858" y="404">placement</text>
+</svg>
+    </div>
+    <figcaption class="view-title">
+      <span class="bubble" aria-hidden="true"><span>1</span><span>A-01</span></span>
+      <h2>Plan: one cluster, two nodes, seen from above</h2>
+      <span class="scale" data-view-scale>NTS · design drawing, no measured numbers</span>
+    </figcaption>
+  </figure>
+</main>
+<aside class="notes" aria-label="Notes and title block">
+<section>
+  <h2>General notes</h2>
+  <ol>
+    <li>A small Rust agent on each node watches the kernel (TCP, DNS, conntrack, run queue) and reads each pod’s pressure, keeping a short rolling window of evidence.</li>
+    <li>After tail sampling keeps a slow span, the Go processor asks that node’s agent for evidence in the span’s time window and names the layer at fault.</li>
+    <li>The same pressure signal, with self-throttling ruled out, steers placement and scaling.</li>
+    <li>Evidence is queried, not streamed: only slow spans cost a network call, so cost follows the slow-span rate, not the kernel event rate.</li>
+    <li>Section A–A cuts through the api pod. It is drawn on <a href="a-02.html">A-02</a>.</li>
+  </ol>
+</section>
+<section>
+  <h2>Reading the numbers</h2>
+  <p>This plan carries no measured numbers. The agent’s overhead is scheduled on <a href="a-05.html">A-05</a> (E5).</p>
+</section>
+<div class="stamp" data-stamp data-state="fixture">Preliminary: fixture data <span>Every value is [X]. Nothing on this sheet is measured yet.</span></div>
+<footer class="titleblock" aria-label="Title block">
+  <div><span class="k">Sheet</span><span class="d sheetno">A-01</span></div>
+  <div><span class="k">Project</span><span class="d ttl">Lantern + Pressure</span><span class="k" style="margin-top:4px">Set of A-00 to A-05</span></div>
+  <div class="wide"><span class="k">Title</span><span class="d ttl">General arrangement</span></div>
+  <div><span class="k">Revision (commit)</span><span class="d" data-tb="commit">n/a</span></div>
+  <div><span class="k">n (runs)</span><span class="d" data-tb="n">n/a</span></div>
+  <div class="wide"><span class="k">Data (file · hash)</span><span class="d">None: design drawing, no result file</span></div>
+  <div class="wide"><span class="k">Hardware · kernel</span><span class="d"><span data-tb="hardware">n/a</span> · <span data-tb="kernel">n/a</span></span></div>
+  <div><span class="k">Scale</span><span class="d" data-tb="scale">NTS</span></div>
+  <div><span class="k">Command</span><span class="d" data-tb="command">n/a</span></div>
+</footer>
+</aside>
+</div>
+</div></div>
+</body>
+</html>

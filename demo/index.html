@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" data-manifest="results.json">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A-00 Index · Lantern drawing set</title>
+<meta name="description" content="Lantern + Pressure drawing set: per-request fault attribution with eBPF and OpenTelemetry, and PSI-driven scaling on Kubernetes.">
+<link rel="stylesheet" href="css/sheet.css">
+<script>document.documentElement.classList.add("js")</script>
+<script type="module" src="js/sheet.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the drawing</a>
+<div class="sheet"><div class="sheet-inner">
+<header class="sheet-head">
+  <a class="mark" href="index.html">Lantern <span>+</span> Pressure</a>
+  <nav class="set-nav" aria-label="Drawing set">
+    <ol>
+      <li><a href="index.html" aria-current="page"><b>A-00</b>Index</a></li>
+      <li><a href="a-01.html"><b>A-01</b>General arrangement</a></li>
+      <li><a href="a-02.html"><b>A-02</b>Section A–A</a></li>
+      <li><a href="a-03.html"><b>A-03</b>Test sheet</a></li>
+      <li><a href="a-04.html"><b>A-04</b>Floor plan: Pressure</a></li>
+      <li><a href="a-05.html"><b>A-05</b>Schedule of results</a></li>
+    </ol>
+  </nav>
+</header>
+<div class="sheet-grid">
+<main id="main">
+  <div class="lede">
+    <h1>Lantern + Pressure, drawn as a set</h1>
+    <p>Lantern names the kernel layer behind each slow OpenTelemetry span. Pressure uses each pod’s CPU pressure to scale and place pods. Five sheets, each a view an engineer can check.</p>
+  </div>
+  <div class="table-wrap">
+  <table class="schedule">
+    <caption>Drawing index</caption>
+    <thead><tr><th scope="col">Sheet</th><th scope="col">Title</th><th scope="col">View</th><th scope="col">What you can do on it</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><a href="a-01.html">A-01</a></th><td>General arrangement</td><td>Plan of the cluster</td><td>Read the system design in thirty seconds.</td></tr>
+      <tr><th scope="row"><a href="a-02.html">A-02</a></th><td>Section A–A</td><td>A cut through one request, app to network</td><td>Pick a fault; the cloud lands on the layer at fault, with the evidence.</td></tr>
+      <tr><th scope="row"><a href="a-03.html">A-03</a></th><td>Test sheet</td><td>Two faults, no signal, L3 thrash</td><td>See where attribution fails, shown honestly.</td></tr>
+      <tr><th scope="row"><a href="a-04.html">A-04</a></th><td>Floor plan: Pressure</td><td>Nodes as rooms, pressure as hatching</td><td>Step through a noisy-neighbour run, CPU-% beside PSI.</td></tr>
+      <tr><th scope="row"><a href="a-05.html">A-05</a></th><td>Schedule of results</td><td>Confusion matrix, overhead, p99</td><td>Open any cell’s file and command.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="table-wrap">
+  <table class="schedule legend">
+    <caption>Symbols</caption>
+    <thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th></tr></thead>
+    <tbody>
+    <tr><td><svg class="sym" viewBox="0 0 80 40" width="80" height="40" aria-hidden="true"><g transform="translate(6 6)"><path class="cloud" d="M0.0 0.0 A6.4 6.4 0 0 1 11.2 0.0 A6.4 6.4 0 0 1 22.4 0.0 A6.4 6.4 0 0 1 33.6 0.0 A6.4 6.4 0 0 1 44.8 0.0 A6.4 6.4 0 0 1 56.0 0.0 A5.8 5.8 0 0 1 56.0 10.0 A5.8 5.8 0 0 1 56.0 20.0 A5.8 5.8 0 0 1 56.0 30.0 A6.4 6.4 0 0 1 44.8 30.0 A6.4 6.4 0 0 1 33.6 30.0 A6.4 6.4 0 0 1 22.4 30.0 A6.4 6.4 0 0 1 11.2 30.0 A6.4 6.4 0 0 1 0.0 30.0 A5.8 5.8 0 0 1 0.0 20.0 A5.8 5.8 0 0 1 0.0 10.0 A5.8 5.8 0 0 1 0.0 0.0Z"/></g><g transform="translate(56 0)"><path class="tri" d="M11 0 22 19H0Z"/><text class="tri-t" x="11" y="15" text-anchor="middle">1</text></g></svg></td><td>Revision cloud and triangle: the fault, or the layer at fault. The number is the fault’s row on A-02.</td></tr>
+    <tr><td><svg class="sym" viewBox="0 0 80 40" width="80" height="40" aria-hidden="true"><defs><marker id="lg-arr" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 10 5 0 8.5Z" class="ink-fill"/></marker></defs><line class="dim" x1="4" y1="26" x2="76" y2="26" marker-start="url(#lg-arr)" marker-end="url(#lg-arr)"/><text class="val" x="40" y="18" text-anchor="middle">[X]</text></svg></td><td>Dimension line: a time, written on the line. Chained parts add up to the total.</td></tr>
+    <tr><td><svg class="sym" viewBox="0 0 80 48" width="80" height="48" aria-hidden="true"><circle class="ln" cx="40" cy="24" r="22"/><line class="ln" x1="18" y1="24" x2="62" y2="24"/><text class="mono" x="40" y="19" text-anchor="middle">A</text><text class="mono" x="40" y="40" text-anchor="middle">A-02</text></svg></td><td>Section bubble: section A is cut here and drawn on sheet A-02.</td></tr>
+    <tr><td><svg class="sym" viewBox="0 0 80 40" width="80" height="40" aria-hidden="true"><defs><pattern id="lg-h" patternUnits="userSpaceOnUse" width="8" height="8" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" class="ln-f"/></pattern></defs><rect class="ln" x="4" y="4" width="72" height="32" fill="url(#lg-h)"/></svg></td><td>Hatching inside a node on A-04: CPU pressure (PSI). Denser hatching, more waiting. While on fixtures it is red and labelled.</td></tr>
+    <tr><td><svg class="sym" viewBox="0 0 80 40" width="80" height="40" aria-hidden="true"><line class="ln-cl" x1="2" y1="20" x2="78" y2="20"/></svg></td><td>Boundary line: the cluster.</td></tr>
+    <tr><td><svg class="sym" viewBox="0 0 80 40" width="80" height="40" aria-hidden="true"><line class="ln-hid" x1="2" y1="20" x2="78" y2="20"/></svg></td><td>Hidden line: below the plane (the kernel), or not there yet (a replica the autoscaler may add).</td></tr>
+    <tr><td><svg class="sym" viewBox="0 0 80 40" width="80" height="40" aria-hidden="true"><text class="val" x="40" y="26" text-anchor="middle">[X]</text></svg></td><td>Not measured yet. Every [X] still links to the file that will hold it.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</main>
+<aside class="notes" aria-label="Notes and title block">
+<section>
+  <h2>General notes</h2>
+  <ol>
+    <li>Static first. Nothing moves on its own; states change when you pick a fault or a step. With JavaScript off, every sheet still reads as a drawing.</li>
+    <li>Every number is a link to its result file in <code>bench/results/</code>, with the commit and the command that made it.</li>
+    <li>Bad results stay on the sheets, under “Reading the numbers”, with their limits.</li>
+    <li>The sheets replay committed files. No live cluster runs behind this page.</li>
+  </ol>
+</section>
+<section>
+  <h2>Status of this issue</h2>
+  <p>This is the drawing set’s shell. It reads fixture files that have the shape of the real results and hold no values. Real runs replace them in milestone M8 by pointing <code>results.json</code> at a results folder.</p>
+</section>
+<div class="stamp" data-stamp data-state="fixture">Preliminary: fixture data <span>Every value is [X]. Nothing on this sheet is measured yet.</span></div>
+<footer class="titleblock" aria-label="Title block">
+  <div><span class="k">Sheet</span><span class="d sheetno">A-00</span></div>
+  <div><span class="k">Project</span><span class="d ttl">Lantern + Pressure</span><span class="k" style="margin-top:4px">Set of A-00 to A-05</span></div>
+  <div class="wide"><span class="k">Title</span><span class="d ttl">Index</span></div>
+  <div><span class="k">Revision (commit)</span><span class="d" data-tb="commit">n/a</span></div>
+  <div><span class="k">n (runs)</span><span class="d" data-tb="n">n/a</span></div>
+  <div class="wide"><span class="k">Data (file · hash)</span><span class="d">None: design drawing, no result file</span></div>
+  <div class="wide"><span class="k">Hardware · kernel</span><span class="d"><span data-tb="hardware">n/a</span> · <span data-tb="kernel">n/a</span></span></div>
+  <div><span class="k">Scale</span><span class="d" data-tb="scale">NTS</span></div>
+  <div><span class="k">Command</span><span class="d" data-tb="command">n/a</span></div>
+</footer>
+</aside>
+</div>
+</div></div>
+</body>
+</html>

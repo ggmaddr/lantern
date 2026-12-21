@@ -1,0 +1,19 @@
+{
+  "fixture": true,
+  "note": "FIXTURE: shape only. Every value is [X]. Nothing here was measured.",
+  "experiment": "E10",
+  "title": "Honest negative: L3 cache thrash",
+  "date": "FIXTURE",
+  "commit": "FIXTURE",
+  "hardware": "[X]",
+  "kernel": "[X]",
+  "cpu_pinning": "[X]",
+  "n": "[X]",
+  "command": "FIXTURE (target named by WS-F)",
+  "trace_file": "FIXTURE",
+  "metrics": {
+    "psi_cpu_some_change": "[X]",
+    "victim_p99_change_pct": "[X]",
+    "runs": "[X]"
+  }
+}

@@ -1,0 +1,100 @@
+global:
+  imageRegistry: ghcr.io/REPLACE_ME
+  imagePullSecrets: []
+
+agent:
+  enabled: true
+  image:
+    repository: lantern-agent
+    tag: ""
+    pullPolicy: IfNotPresent
+  port: 9464
+  hostPort: null
+  logLevel: info
+  args: []
+  capabilities:
+    - BPF
+    - PERFMON
+    - SYS_RESOURCE
+  extraCapabilities: []
+  seccompProfile:
+    type: RuntimeDefault
+  mountTracefs: true
+  hostProcReadOnly: true
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      memory: 256Mi
+  nodeSelector:
+    kubernetes.io/os: linux
+  tolerations:
+    - operator: Exists
+  priorityClassName: system-node-critical
+
+gateway:
+  enabled: true
+  replicas: 1
+  image:
+    repository: lantern-collector
+    tag: ""
+    pullPolicy: IfNotPresent
+  lanternProcessorType: lantern
+  lanternProcessorConfig: {}
+  tailSampling:
+    decisionWait: 30s
+    latencyThresholdMs: 200
+    baselinePercent: 1
+  agentServiceName: ""
+  config: ""
+  traceExporterEndpoint: "tempo.observability.svc:4317"
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      memory: 1Gi
+
+adapter:
+  enabled: true
+  replicas: 1
+  image:
+    repository: lantern-adapter
+    tag: ""
+    pullPolicy: IfNotPresent
+  securePort: 6443
+  apiService:
+    insecureSkipTLSVerify: true
+    caBundle: ""
+    versions:
+      - v1beta2
+      - v1beta1
+  hpaServiceAccount:
+    name: horizontal-pod-autoscaler
+    namespace: kube-system
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      memory: 256Mi
+
+scheduler:
+  enabled: true
+  replicas: 1
+  image:
+    repository: lantern-scheduler
+    tag: ""
+    pullPolicy: IfNotPresent
+  schedulerName: lantern-scheduler
+  scorePluginName: LanternPressure
+  scorePluginWeight: 1
+  pluginArgs: {}
+  leaderElect: true
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      memory: 256Mi

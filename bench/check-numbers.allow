@@ -1,0 +1,7 @@
+# One Python regex per line. A line in a scanned file that matches is skipped.
+# Add only numbers that are not results (config defaults, design counts) and say why.
+
+# DESIGN.md 4.3: OTel tail_sampling default decision_wait, a config default, not a result.
+decision_wait`\s*\(30 s by default\)
+# DESIGN.md 11, E1 baseline: the rule "retransmits > 0", a threshold, not a result.
+retransmits > 0 → network

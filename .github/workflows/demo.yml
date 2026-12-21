@@ -1,0 +1,23 @@
+name: demo
+
+on:
+  push:
+    paths: ["demo/**", "mk/demo.mk", ".github/workflows/demo.yml"]
+  pull_request:
+    paths: ["demo/**", "mk/demo.mk", ".github/workflows/demo.yml"]
+
+# Assumes lantern/ is the repository root when pushed (PLAN.md repo layout).
+jobs:
+  a11y:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Fixtures are up to date
+        run: |
+          node demo/fixtures/make-fixtures.mjs
+          git diff --exit-code -- demo/fixtures
+      - name: Lighthouse accessibility, every sheet
+        run: demo/check-a11y.sh 8765

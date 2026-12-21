@@ -1,0 +1,55 @@
+
+== host ==
+INFO  date: 2026-12-20T23:25:50Z
+INFO  kernel: 6.8.0-155-generic
+INFO  arch: aarch64
+INFO  os: Ubuntu 24.04.5 LTS
+INFO  cpus: 8
+INFO  memory: 15.6 GiB
+
+== BTF ==
+PASS  /sys/kernel/btf/vmlinux present (6995860 bytes)
+
+== PSI ==
+PASS  /proc/pressure/cpu readable
+      some avg10=4.30 avg60=2.44 avg300=0.63 total=2240058
+      full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+      CONFIG_PSI=y
+      # CONFIG_PSI_DEFAULT_DISABLED is not set
+PASS  CONFIG_PSI=y
+PASS  CONFIG_DEBUG_INFO_BTF=y
+INFO  cmdline: BOOT_IMAGE=/vmlinuz-6.8.0-155-generic root=LABEL=cloudimg-rootfs ro console=tty1 console=ttyAMA0
+
+== cgroup ==
+PASS  cgroup v2 (stat -fc %T /sys/fs/cgroup = cgroup2fs)
+INFO  controllers: cpuset cpu io memory hugetlb pids rdma misc
+
+== bpftool (as root) ==
+INFO  bpftool v7.4.0
+PASS  sudo bpftool prog list ran (14 programs loaded)
+
+== toolchain ==
+PASS  docker: client 29.1.3
+PASS  kind: kind v0.33.0 go1.26.7 linux/arm64
+PASS  kubectl: Client Version: v1.38.0
+PASS  helm: v4.3.3+gcd79a89
+PASS  clang: Ubuntu clang version 18.1.3 (1ubuntu1)
+PASS  go: go version go1.27.5 linux/arm64
+PASS  cargo: cargo 1.100.1 (3acc79c0c 2026-11-05)
+PASS  rustup: stable-aarch64-unknown-linux-gnu (active, default) nightly-aarch64-unknown-linux-gnu 
+PASS  bpf-linker: bpf-linker 0.13.0
+PASS  docker daemon reachable without sudo (server 29.1.3)
+
+== kind: pod cpu.pressure readable from the node ==
+INFO  node image: kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5
+INFO  node kernel (shared with VM): 6.8.0-155-generic
+PASS  readable: /sys/fs/cgroup/kubelet.slice/kubelet-kubepods.slice/kubelet-kubepods-besteffort.slice/kubelet-kubepods-besteffort-pod4dc22a84_9ee2_482f_b8ec_a3a5a697592b.slice/cpu.pressure
+      some avg10=0.00 avg60=0.00 avg300=0.00 total=3261
+      full avg10=0.00 avg60=0.00 avg300=0.00 total=1063
+PASS  readable: /sys/fs/cgroup/kubelet.slice/kubelet-kubepods.slice/kubelet-kubepods-besteffort.slice/kubelet-kubepods-besteffort-pod4dc22a84_9ee2_482f_b8ec_a3a5a697592b.slice/cri-containerd-2aa61442286be27695770ea7c646f110e5cfcf05e0d310f7ee09d838a74bbc4a.scope/cpu.pressure
+      some avg10=0.00 avg60=0.00 avg300=0.00 total=475
+      full avg10=0.00 avg60=0.00 avg300=0.00 total=285
+INFO  deleted kind cluster lantern-m0-check
+
+== result ==
+ALL CHECKS PASSED

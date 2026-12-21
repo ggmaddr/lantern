@@ -1,0 +1,490 @@
+{
+  "fixture": true,
+  "note": "FIXTURE: shape only. Every value is [X]. Nothing here was measured.",
+  "experiment": "A-02",
+  "title": "Slow span per fault, replayed",
+  "date": "FIXTURE",
+  "commit": "FIXTURE",
+  "hardware": "[X]",
+  "kernel": "[X]",
+  "cpu_pinning": "[X]",
+  "n": "[X]",
+  "command": "FIXTURE (replay of E1 traces)",
+  "trace_file": "FIXTURE",
+  "layers": [
+    "app",
+    "runtime",
+    "socket",
+    "tcp",
+    "qdisc",
+    "conntrack",
+    "nic",
+    "network"
+  ],
+  "faults": {
+    "loss": {
+      "expected_verdict": "network",
+      "span": {
+        "trace_id": "FIXTURE",
+        "duration_ms": "[X]",
+        "layers_ms": {
+          "app": "[X]",
+          "runtime": "[X]",
+          "socket": "[X]",
+          "tcp": "[X]",
+          "qdisc": "[X]",
+          "conntrack": "[X]",
+          "nic": "[X]",
+          "network": "[X]"
+        },
+        "remainder_ms": "[X]",
+        "verdict": "[X]",
+        "confidence": "[X]",
+        "runner_up": "[X]",
+        "evidence": {
+          "pod_uid": "FIXTURE",
+          "node": "FIXTURE",
+          "window_start_ns": "[X]",
+          "window_end_ns": "[X]",
+          "tcp": {
+            "retransmits": "[X]",
+            "rto_events": "[X]",
+            "syn_retries": "[X]",
+            "srtt_us_max": "[X]",
+            "peers": []
+          },
+          "dns": [
+            {
+              "qname_hash": "FIXTURE",
+              "latency_us": "[X]",
+              "rcode": "[X]"
+            }
+          ],
+          "conntrack": {
+            "drops": "[X]",
+            "insert_failed": "[X]"
+          },
+          "cpu": {
+            "runq_wait_us_total": "[X]",
+            "runq_wait_us_p99": "[X]",
+            "throttled_us": "[X]",
+            "nr_throttled": "[X]"
+          },
+          "psi": {
+            "cpu_some_avg10": "[X]",
+            "cpu_full_avg10": "[X]",
+            "memory_some_avg10": "[X]",
+            "io_some_avg10": "[X]"
+          },
+          "coverage": "[X]"
+        }
+      }
+    },
+    "delay": {
+      "expected_verdict": "network",
+      "span": {
+        "trace_id": "FIXTURE",
+        "duration_ms": "[X]",
+        "layers_ms": {
+          "app": "[X]",
+          "runtime": "[X]",
+          "socket": "[X]",
+          "tcp": "[X]",
+          "qdisc": "[X]",
+          "conntrack": "[X]",
+          "nic": "[X]",
+          "network": "[X]"
+        },
+        "remainder_ms": "[X]",
+        "verdict": "[X]",
+        "confidence": "[X]",
+        "runner_up": "[X]",
+        "evidence": {
+          "pod_uid": "FIXTURE",
+          "node": "FIXTURE",
+          "window_start_ns": "[X]",
+          "window_end_ns": "[X]",
+          "tcp": {
+            "retransmits": "[X]",
+            "rto_events": "[X]",
+            "syn_retries": "[X]",
+            "srtt_us_max": "[X]",
+            "peers": []
+          },
+          "dns": [
+            {
+              "qname_hash": "FIXTURE",
+              "latency_us": "[X]",
+              "rcode": "[X]"
+            }
+          ],
+          "conntrack": {
+            "drops": "[X]",
+            "insert_failed": "[X]"
+          },
+          "cpu": {
+            "runq_wait_us_total": "[X]",
+            "runq_wait_us_p99": "[X]",
+            "throttled_us": "[X]",
+            "nr_throttled": "[X]"
+          },
+          "psi": {
+            "cpu_some_avg10": "[X]",
+            "cpu_full_avg10": "[X]",
+            "memory_some_avg10": "[X]",
+            "io_some_avg10": "[X]"
+          },
+          "coverage": "[X]"
+        }
+      }
+    },
+    "dns": {
+      "expected_verdict": "dns",
+      "span": {
+        "trace_id": "FIXTURE",
+        "duration_ms": "[X]",
+        "layers_ms": {
+          "app": "[X]",
+          "runtime": "[X]",
+          "socket": "[X]",
+          "tcp": "[X]",
+          "qdisc": "[X]",
+          "conntrack": "[X]",
+          "nic": "[X]",
+          "network": "[X]"
+        },
+        "remainder_ms": "[X]",
+        "verdict": "[X]",
+        "confidence": "[X]",
+        "runner_up": "[X]",
+        "evidence": {
+          "pod_uid": "FIXTURE",
+          "node": "FIXTURE",
+          "window_start_ns": "[X]",
+          "window_end_ns": "[X]",
+          "tcp": {
+            "retransmits": "[X]",
+            "rto_events": "[X]",
+            "syn_retries": "[X]",
+            "srtt_us_max": "[X]",
+            "peers": []
+          },
+          "dns": [
+            {
+              "qname_hash": "FIXTURE",
+              "latency_us": "[X]",
+              "rcode": "[X]"
+            }
+          ],
+          "conntrack": {
+            "drops": "[X]",
+            "insert_failed": "[X]"
+          },
+          "cpu": {
+            "runq_wait_us_total": "[X]",
+            "runq_wait_us_p99": "[X]",
+            "throttled_us": "[X]",
+            "nr_throttled": "[X]"
+          },
+          "psi": {
+            "cpu_some_avg10": "[X]",
+            "cpu_full_avg10": "[X]",
+            "memory_some_avg10": "[X]",
+            "io_some_avg10": "[X]"
+          },
+          "coverage": "[X]"
+        }
+      }
+    },
+    "conntrack": {
+      "expected_verdict": "conntrack",
+      "span": {
+        "trace_id": "FIXTURE",
+        "duration_ms": "[X]",
+        "layers_ms": {
+          "app": "[X]",
+          "runtime": "[X]",
+          "socket": "[X]",
+          "tcp": "[X]",
+          "qdisc": "[X]",
+          "conntrack": "[X]",
+          "nic": "[X]",
+          "network": "[X]"
+        },
+        "remainder_ms": "[X]",
+        "verdict": "[X]",
+        "confidence": "[X]",
+        "runner_up": "[X]",
+        "evidence": {
+          "pod_uid": "FIXTURE",
+          "node": "FIXTURE",
+          "window_start_ns": "[X]",
+          "window_end_ns": "[X]",
+          "tcp": {
+            "retransmits": "[X]",
+            "rto_events": "[X]",
+            "syn_retries": "[X]",
+            "srtt_us_max": "[X]",
+            "peers": []
+          },
+          "dns": [
+            {
+              "qname_hash": "FIXTURE",
+              "latency_us": "[X]",
+              "rcode": "[X]"
+            }
+          ],
+          "conntrack": {
+            "drops": "[X]",
+            "insert_failed": "[X]"
+          },
+          "cpu": {
+            "runq_wait_us_total": "[X]",
+            "runq_wait_us_p99": "[X]",
+            "throttled_us": "[X]",
+            "nr_throttled": "[X]"
+          },
+          "psi": {
+            "cpu_some_avg10": "[X]",
+            "cpu_full_avg10": "[X]",
+            "memory_some_avg10": "[X]",
+            "io_some_avg10": "[X]"
+          },
+          "coverage": "[X]"
+        }
+      }
+    },
+    "throttle": {
+      "expected_verdict": "cpu_throttle",
+      "span": {
+        "trace_id": "FIXTURE",
+        "duration_ms": "[X]",
+        "layers_ms": {
+          "app": "[X]",
+          "runtime": "[X]",
+          "socket": "[X]",
+          "tcp": "[X]",
+          "qdisc": "[X]",
+          "conntrack": "[X]",
+          "nic": "[X]",
+          "network": "[X]"
+        },
+        "remainder_ms": "[X]",
+        "verdict": "[X]",
+        "confidence": "[X]",
+        "runner_up": "[X]",
+        "evidence": {
+          "pod_uid": "FIXTURE",
+          "node": "FIXTURE",
+          "window_start_ns": "[X]",
+          "window_end_ns": "[X]",
+          "tcp": {
+            "retransmits": "[X]",
+            "rto_events": "[X]",
+            "syn_retries": "[X]",
+            "srtt_us_max": "[X]",
+            "peers": []
+          },
+          "dns": [
+            {
+              "qname_hash": "FIXTURE",
+              "latency_us": "[X]",
+              "rcode": "[X]"
+            }
+          ],
+          "conntrack": {
+            "drops": "[X]",
+            "insert_failed": "[X]"
+          },
+          "cpu": {
+            "runq_wait_us_total": "[X]",
+            "runq_wait_us_p99": "[X]",
+            "throttled_us": "[X]",
+            "nr_throttled": "[X]"
+          },
+          "psi": {
+            "cpu_some_avg10": "[X]",
+            "cpu_full_avg10": "[X]",
+            "memory_some_avg10": "[X]",
+            "io_some_avg10": "[X]"
+          },
+          "coverage": "[X]"
+        }
+      }
+    },
+    "neighbour": {
+      "expected_verdict": "cpu_sched",
+      "span": {
+        "trace_id": "FIXTURE",
+        "duration_ms": "[X]",
+        "layers_ms": {
+          "app": "[X]",
+          "runtime": "[X]",
+          "socket": "[X]",
+          "tcp": "[X]",
+          "qdisc": "[X]",
+          "conntrack": "[X]",
+          "nic": "[X]",
+          "network": "[X]"
+        },
+        "remainder_ms": "[X]",
+        "verdict": "[X]",
+        "confidence": "[X]",
+        "runner_up": "[X]",
+        "evidence": {
+          "pod_uid": "FIXTURE",
+          "node": "FIXTURE",
+          "window_start_ns": "[X]",
+          "window_end_ns": "[X]",
+          "tcp": {
+            "retransmits": "[X]",
+            "rto_events": "[X]",
+            "syn_retries": "[X]",
+            "srtt_us_max": "[X]",
+            "peers": []
+          },
+          "dns": [
+            {
+              "qname_hash": "FIXTURE",
+              "latency_us": "[X]",
+              "rcode": "[X]"
+            }
+          ],
+          "conntrack": {
+            "drops": "[X]",
+            "insert_failed": "[X]"
+          },
+          "cpu": {
+            "runq_wait_us_total": "[X]",
+            "runq_wait_us_p99": "[X]",
+            "throttled_us": "[X]",
+            "nr_throttled": "[X]"
+          },
+          "psi": {
+            "cpu_some_avg10": "[X]",
+            "cpu_full_avg10": "[X]",
+            "memory_some_avg10": "[X]",
+            "io_some_avg10": "[X]"
+          },
+          "coverage": "[X]"
+        }
+      }
+    },
+    "compute": {
+      "expected_verdict": "in_app",
+      "span": {
+        "trace_id": "FIXTURE",
+        "duration_ms": "[X]",
+        "layers_ms": {
+          "app": "[X]",
+          "runtime": "[X]",
+          "socket": "[X]",
+          "tcp": "[X]",
+          "qdisc": "[X]",
+          "conntrack": "[X]",
+          "nic": "[X]",
+          "network": "[X]"
+        },
+        "remainder_ms": "[X]",
+        "verdict": "[X]",
+        "confidence": "[X]",
+        "runner_up": "[X]",
+        "evidence": {
+          "pod_uid": "FIXTURE",
+          "node": "FIXTURE",
+          "window_start_ns": "[X]",
+          "window_end_ns": "[X]",
+          "tcp": {
+            "retransmits": "[X]",
+            "rto_events": "[X]",
+            "syn_retries": "[X]",
+            "srtt_us_max": "[X]",
+            "peers": []
+          },
+          "dns": [
+            {
+              "qname_hash": "FIXTURE",
+              "latency_us": "[X]",
+              "rcode": "[X]"
+            }
+          ],
+          "conntrack": {
+            "drops": "[X]",
+            "insert_failed": "[X]"
+          },
+          "cpu": {
+            "runq_wait_us_total": "[X]",
+            "runq_wait_us_p99": "[X]",
+            "throttled_us": "[X]",
+            "nr_throttled": "[X]"
+          },
+          "psi": {
+            "cpu_some_avg10": "[X]",
+            "cpu_full_avg10": "[X]",
+            "memory_some_avg10": "[X]",
+            "io_some_avg10": "[X]"
+          },
+          "coverage": "[X]"
+        }
+      }
+    },
+    "control": {
+      "expected_verdict": null,
+      "span": {
+        "trace_id": "FIXTURE",
+        "duration_ms": "[X]",
+        "layers_ms": {
+          "app": "[X]",
+          "runtime": "[X]",
+          "socket": "[X]",
+          "tcp": "[X]",
+          "qdisc": "[X]",
+          "conntrack": "[X]",
+          "nic": "[X]",
+          "network": "[X]"
+        },
+        "remainder_ms": "[X]",
+        "verdict": "[X]",
+        "confidence": "[X]",
+        "runner_up": "[X]",
+        "evidence": {
+          "pod_uid": "FIXTURE",
+          "node": "FIXTURE",
+          "window_start_ns": "[X]",
+          "window_end_ns": "[X]",
+          "tcp": {
+            "retransmits": "[X]",
+            "rto_events": "[X]",
+            "syn_retries": "[X]",
+            "srtt_us_max": "[X]",
+            "peers": []
+          },
+          "dns": [
+            {
+              "qname_hash": "FIXTURE",
+              "latency_us": "[X]",
+              "rcode": "[X]"
+            }
+          ],
+          "conntrack": {
+            "drops": "[X]",
+            "insert_failed": "[X]"
+          },
+          "cpu": {
+            "runq_wait_us_total": "[X]",
+            "runq_wait_us_p99": "[X]",
+            "throttled_us": "[X]",
+            "nr_throttled": "[X]"
+          },
+          "psi": {
+            "cpu_some_avg10": "[X]",
+            "cpu_full_avg10": "[X]",
+            "memory_some_avg10": "[X]",
+            "io_some_avg10": "[X]"
+          },
+          "coverage": "[X]"
+        }
+      }
+    }
+  }
+}

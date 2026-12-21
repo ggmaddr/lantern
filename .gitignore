@@ -1,0 +1,49 @@
+# macOS
+.DS_Store
+
+# Editors
+.idea/
+.vscode/
+*.swp
+
+# Rust
+target/
+**/*.rs.bk
+
+# Go
+/bin/
+*.test
+*.out
+vendor/
+
+# OTel collector builds (OCB output)
+collector/_build/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+.terraform.lock.hcl.bak
+*.auto.tfvars
+!*.example.auto.tfvars
+
+# Helm
+deploy/helm/**/charts/*.tgz
+
+# Node (demo tooling, if any)
+node_modules/
+
+# Kubeconfigs and secrets written by local runs
+*.kubeconfig
+.env
+.env.*
+
+# Scratch output from runs (bench/results/ is committed on purpose)
+bench/tmp/
+*.log
+
+# Built binaries
+scheduler/lantern-scheduler
+adapter/lantern-adapter

@@ -1,0 +1,156 @@
+# lantern-scheduler in kind: a second kube-scheduler with the
+# LanternPressure plugin, in kube-system. Used by: make go-scheduler-kind.
+# The config below is a copy of scheduler/config/scheduler-config.yaml.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: lantern-scheduler
+  namespace: kube-system
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: lantern-scheduler-as-kube-scheduler
+subjects:
+  - kind: ServiceAccount
+    name: lantern-scheduler
+    namespace: kube-system
+roleRef:
+  kind: ClusterRole
+  name: system:kube-scheduler
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: lantern-scheduler-as-volume-scheduler
+subjects:
+  - kind: ServiceAccount
+    name: lantern-scheduler
+    namespace: kube-system
+roleRef:
+  kind: ClusterRole
+  name: system:volume-scheduler
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: lantern-scheduler-extension-apiserver-authentication-reader
+  namespace: kube-system
+subjects:
+  - kind: ServiceAccount
+    name: lantern-scheduler
+    namespace: kube-system
+roleRef:
+  kind: Role
+  name: extension-apiserver-authentication-reader
+  apiGroup: rbac.authorization.k8s.io
+---
+# system:kube-scheduler only lets the lease named kube-scheduler be updated.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: lantern-scheduler-lease
+  namespace: kube-system
+rules:
+  - apiGroups: [coordination.k8s.io]
+    resources: [leases]
+    verbs: [create]
+  - apiGroups: [coordination.k8s.io]
+    resources: [leases]
+    resourceNames: [lantern-scheduler]
+    verbs: [get, update]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: lantern-scheduler-lease
+  namespace: kube-system
+subjects:
+  - kind: ServiceAccount
+    name: lantern-scheduler
+    namespace: kube-system
+roleRef:
+  kind: Role
+  name: lantern-scheduler-lease
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: lantern-scheduler-config
+  namespace: kube-system
+data:
+  scheduler-config.yaml: |
+    # Second scheduler profile: pods with schedulerName: lantern-scheduler use it;
+    # every other pod stays on the default scheduler. The default plugins stay
+    # on; LanternPressure is added to the score phase. Its weight is left at the
+    # default until M7 measures it. Args below are the plugin defaults written
+    # out (placeholders, not measured).
+    apiVersion: kubescheduler.config.k8s.io/v1
+    kind: KubeSchedulerConfiguration
+    leaderElection:
+      leaderElect: true
+      resourceNamespace: kube-system
+      resourceName: lantern-scheduler
+    profiles:
+      - schedulerName: lantern-scheduler
+        plugins:
+          score:
+            enabled:
+              - name: LanternPressure
+        pluginConfig:
+          - name: LanternPressure
+            args:
+              agentNamespace: lantern
+              agentSelector: app.kubernetes.io/name=lantern,app.kubernetes.io/component=agent
+              metricsPort: 9464
+              metricsPath: /metrics
+              scrapeInterval: 5s
+              scrapeTimeout: 1s
+              latencyCriticalLabel: lantern.io/latency-critical
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: lantern-scheduler
+  namespace: kube-system
+  labels:
+    app.kubernetes.io/name: lantern-scheduler
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: lantern-scheduler
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: lantern-scheduler
+    spec:
+      serviceAccountName: lantern-scheduler
+      containers:
+        - name: scheduler
+          image: lantern-scheduler:dev
+          imagePullPolicy: IfNotPresent
+          args:
+            - --config=/etc/lantern-scheduler/scheduler-config.yaml
+            - --v=2
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 10259
+              scheme: HTTPS
+            initialDelaySeconds: 15
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 10259
+              scheme: HTTPS
+          volumeMounts:
+            - name: config
+              mountPath: /etc/lantern-scheduler
+      volumes:
+        - name: config
+          configMap:
+            name: lantern-scheduler-config
